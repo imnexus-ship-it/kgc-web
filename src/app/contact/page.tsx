@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { MapPin, Phone, Mail, Inbox } from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import ContactForm from "@/components/forms/ContactForm";
+import SocialLinks from "@/components/layout/SocialLinks";
+import { churchInfo, instagramHandle } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: `Get in touch with ${churchInfo.name} — ${churchInfo.slogan}.`,
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Get in Touch"
+        title="Contact Us"
+        description="We'd love to hear from you. Reach out with any questions."
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+      />
+
+      <section className="py-20 sm:py-28">
+        <div className="container-app grid gap-16 lg:grid-cols-3">
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
+              <h3 className="font-display text-lg text-primary-dark">
+                Get in Touch
+              </h3>
+              <div className="mt-4 space-y-3 text-sm text-text-muted">
+                <p className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {churchInfo.headquarters.address}
+                </p>
+                <p className="flex items-center gap-2">
+                  <Inbox className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {churchInfo.contact.postalAddress}
+                </p>
+                <a
+                  href={churchInfo.contact.phoneLink}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {churchInfo.contact.phone}
+                </a>
+                <a
+                  href={churchInfo.contact.emailLink}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {churchInfo.contact.email}
+                </a>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-grey-light bg-white p-6">
+              <h3 className="font-display text-lg text-primary-dark">
+                Follow Us
+              </h3>
+              <SocialLinks links={churchInfo.social} className="mt-4" variant="light" />
+              <p className="mt-3 text-xs text-text-muted">
+                Instagram: {instagramHandle}
+              </p>
+            </div>
+            <div className="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-grey-light bg-background-soft text-center text-sm text-text-muted">
+              Map embed placeholder
+            </div>
+          </div>
+
+          <div className="lg:col-span-2">
+            <div className="rounded-2xl border border-grey-light bg-white p-6 sm:p-8">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

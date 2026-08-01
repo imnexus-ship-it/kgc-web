@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import { Clock, MapPin, Shirt, Users, HelpCircle } from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
+import BranchSelector from "@/components/forms/BranchSelector";
+import Button from "@/components/ui/Button";
+import { churchInfo } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "I'm New",
+  description: `What to expect when you visit ${churchInfo.name} for the first time.`,
+};
+
+const faqs = [
+  { icon: Clock, title: "What time should I arrive?", answer: "We recommend arriving 15 minutes before service starts so you have time to settle in. [Placeholder — confirm exact arrival guidance.]" },
+  { icon: Shirt, title: "What should I wear?", answer: "Come as you are — there is no dress code. Most people dress smart-casual." },
+  { icon: Users, title: "What about my children?", answer: "Our Children's Ministry welcomes kids during the service. [Placeholder — confirm age groups and check-in process.]" },
+  { icon: MapPin, title: "Where do I park?", answer: "[Placeholder — parking information will be added once confirmed.]" },
+];
+
+export default function NewHerePage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="First Time Here?"
+        title="Welcome — We're Glad You're Here"
+        description="Here's everything you need to know for your first visit to Kingdom Grace Chapel."
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "I'm New" }]}
+      />
+
+      <section className="py-20">
+        <div className="container-app max-w-2xl">
+          <SectionHeading eyebrow="Join Us" title="Service Times by Branch" />
+          <div className="mt-8">
+            <BranchSelector />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-background-soft py-20">
+        <div className="container-app max-w-3xl">
+          <SectionHeading eyebrow="Good to Know" title="Frequently Asked Questions" />
+          <div className="mt-10 space-y-6">
+            {faqs.map(({ icon: Icon, title, answer }) => (
+              <div key={title} className="flex gap-4 rounded-2xl border border-grey-light bg-white p-6">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <h3 className="font-display text-lg text-primary-dark">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-text-muted">{answer}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container-app flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
+          <HelpCircle className="h-8 w-8 text-secondary" aria-hidden />
+          <h2 className="font-display text-2xl sm:text-3xl">
+            Have More Questions?
+          </h2>
+          <p className="max-w-lg text-white/80">
+            Reach out — we&apos;d love to help you plan your visit.
+          </p>
+          <div className="mt-2 flex flex-wrap justify-center gap-4">
+            <Button href="/contact">Contact Us</Button>
+            <Button href="/membership" variant="outline">
+              Become a Member
+            </Button>
+          </div>
+          <div className="mt-4 flex flex-wrap justify-center gap-6 text-sm text-white/80">
+            <a href={churchInfo.contact.phoneLink} className="hover:text-white">
+              {churchInfo.contact.phone}
+            </a>
+            <a href={churchInfo.contact.emailLink} className="hover:text-white">
+              {churchInfo.contact.email}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

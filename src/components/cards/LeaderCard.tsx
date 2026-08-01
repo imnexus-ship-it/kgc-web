@@ -1,0 +1,38 @@
+import Image from "next/image";
+import type { Leader } from "@/types";
+import { FacebookIcon } from "@/components/ui/SocialIcons";
+
+export default function LeaderCard({ leader }: { leader: Leader }) {
+  const facebook = leader.social?.find((s) => s.platform === "facebook");
+
+  return (
+    <article className="rounded-2xl border border-grey-light bg-white p-5 text-center transition-shadow hover:shadow-lg">
+      <div className="relative mx-auto aspect-square w-32 overflow-hidden rounded-full bg-primary">
+        <Image
+          src={leader.photo}
+          alt={leader.imageAlt ?? `Portrait of ${leader.name}`}
+          fill
+          className="object-cover"
+        />
+      </div>
+      <h3 className="mt-4 font-display text-lg text-primary-dark">
+        {leader.name}
+      </h3>
+      <p className="text-sm font-medium text-secondary">{leader.position}</p>
+      <p className="mt-3 text-sm leading-relaxed text-text-muted">
+        {leader.shortBio ?? leader.bio}
+      </p>
+      {facebook && (
+        <a
+          href={facebook.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={facebook.label}
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-secondary"
+        >
+          <FacebookIcon className="h-4 w-4" aria-hidden /> Facebook
+        </a>
+      )}
+    </article>
+  );
+}

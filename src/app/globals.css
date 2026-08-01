@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  /* Core brand palette — edit here to re-theme the entire site */
+  --color-primary: #102a56;
+  --color-primary-dark: #071a38;
+  --color-primary-light: #1c3e73;
+  --color-secondary: #d4a72c;
+  --color-secondary-light: #f3d77a;
+  --color-background: #ffffff;
+  --color-background-soft: #f7f5ef;
+  --color-charcoal: #22201c;
+  --color-grey-light: #e8e4da;
+  --color-text-dark: #171717;
+  --color-text-muted: #666666;
+
+  --font-display: var(--font-plusjakarta);
+  --font-body: var(--font-inter);
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-light: var(--color-secondary-light);
+  --color-background: var(--color-background);
+  --color-background-soft: var(--color-background-soft);
+  --color-charcoal: var(--color-charcoal);
+  --color-grey-light: var(--color-grey-light);
+  --color-text-dark: var(--color-text-dark);
+  --color-text-muted: var(--color-text-muted);
+
+  --font-display: var(--font-plusjakarta);
+  --font-body: var(--font-inter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-dark);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Visible focus states for keyboard navigation, applied globally */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Kente-inspired woven accent — the site's signature graphic motif.
+   A restrained nod to Ghanaian textile pattern, used only as a thin
+   divider/border accent, never as a background print. */
+.kente-rule {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-secondary) 0px,
+    var(--color-secondary) 6px,
+    var(--color-primary) 6px,
+    var(--color-primary) 12px
+  );
+  opacity: 0.9;
+}
+
+.kente-rule--soft {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-secondary-light) 0px,
+    var(--color-secondary-light) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  height: 4px;
+  opacity: 0.6;
+}
+
+.container-app {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-app {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
