@@ -150,13 +150,14 @@ export default function MobileMenu({
               <div className="mt-8 grid gap-3">
               <Button
                 href="/watch-live"
+                variant="accent"
                 className="w-full"
                 icon={<Radio className="h-4 w-4" aria-hidden />}
               >
                 Watch Live
               </Button>
-              <Button href="/give" variant="secondary" className="w-full">
-                Donate
+              <Button href="/give" variant="outline" className="w-full">
+                Giving
               </Button>
             </div>
           </nav>

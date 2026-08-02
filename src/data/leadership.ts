@@ -2,8 +2,29 @@ import type { Leader } from "@/types";
 
 /**
  * Leadership roster. The Founder and General Overseer's record below is
- * fully verified. All other entries remain structural placeholders —
- * replace names, photos and bios once supplied by the church.
+ * fully verified.
+ *
+ * No other leader has been verified yet, so no other entries appear here —
+ * the Leadership page automatically shows a polished empty state for the
+ * "Pastors & Leaders" grid whenever this array has only the General
+ * Overseer, and switches to the full roster the moment real entries are
+ * added below.
+ *
+ * HOW TO ADD A VERIFIED LEADER LATER
+ * -----------------------------------
+ * Add a new object to the array following the `Leader` type, e.g.:
+ *
+ * {
+ *   slug: "jane-doe-assistant-leader",
+ *   name: "Pastor Jane Doe",           // verified name
+ *   position: "Assistant Leader",      // one of the Leader["position"] options
+ *   photo: "/images/leadership/jane-doe.jpg",
+ *   bio: "A verified biography once supplied by church leadership.",
+ *   isPlaceholderBio: false,
+ * }
+ *
+ * Only add a leader once their name, position and bio have been verified.
+ * Do not invent any of these fields.
  */
 export const leadership: Leader[] = [
   {
@@ -62,48 +83,6 @@ Through his apostolic leadership, prophetic ministry and unwavering commitment t
         label: "Visit Bishop-Elect Dr. Seth Nana Opoku on Facebook",
       },
     ],
-  },
-  {
-    slug: "assistant-leader-1",
-    name: "[Placeholder Name]",
-    position: "Assistant Leader",
-    photo: "/images/leadership/leader-1.svg",
-    bio: "[Placeholder biography — awaiting verified details.]",
-    isPlaceholderBio: true,
-  },
-  {
-    slug: "senior-pastor-1",
-    name: "[Placeholder Name]",
-    position: "Senior Pastor",
-    photo: "/images/leadership/leader-2.svg",
-    bio: "[Placeholder biography — awaiting verified details.]",
-    isPlaceholderBio: true,
-  },
-  {
-    slug: "branch-pastor-1",
-    name: "[Placeholder Name]",
-    position: "Branch Pastor",
-    photo: "/images/leadership/leader-3.svg",
-    bio: "[Placeholder biography — awaiting verified details.]",
-    isPlaceholderBio: true,
-    branchSlug: "weija-headquarters",
-  },
-  {
-    slug: "ministry-leader-1",
-    name: "[Placeholder Name]",
-    position: "Ministry Leader",
-    photo: "/images/leadership/leader-4.svg",
-    bio: "[Placeholder biography — awaiting verified details.]",
-    isPlaceholderBio: true,
-    ministrySlug: "music-ministry",
-  },
-  {
-    slug: "admin-leader-1",
-    name: "[Placeholder Name]",
-    position: "Administrative Leader",
-    photo: "/images/leadership/leader-5.svg",
-    bio: "[Placeholder biography — awaiting verified details.]",
-    isPlaceholderBio: true,
   },
 ];
 

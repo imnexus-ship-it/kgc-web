@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
+import LeadershipToggle from "@/components/about/LeadershipToggle";
 import { churchInfo } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -12,9 +13,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { href: "/about/history", label: "Our History", description: "How our church family began and has grown." },
   { href: "/about/vision", label: "Vision, Mission & Values", description: "What drives everything we do." },
-  { href: "/about/beliefs", label: "What We Believe", description: "The foundations of our faith." },
   { href: "/leadership", label: "Church Leadership", description: "Meet the shepherds who serve us." },
 ];
 
@@ -42,11 +41,6 @@ export default function AboutPage() {
                 lives transformed, faith strengthened, and people equipped to
                 fulfil their God-given purpose.
               </p>
-              <p>
-                [Placeholder — replace with a fuller, verified account of the
-                church&apos;s founding, growth and identity, once supplied by
-                church leadership.]
-              </p>
             </div>
 
             <div className="mt-10 rounded-2xl border border-grey-light bg-background-soft p-6 sm:p-8">
@@ -69,6 +63,8 @@ export default function AboutPage() {
                 Read Our Full Vision &amp; Mission <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
+
+            <LeadershipToggle />
           </div>
 
           <aside className="rounded-2xl border border-grey-light bg-background-soft p-6">

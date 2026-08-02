@@ -9,9 +9,7 @@ const siteUrl = "https://www.kingdomgracechapel.org";
 const staticRoutes = [
   "",
   "/about",
-  "/about/history",
   "/about/vision",
-  "/about/beliefs",
   "/leadership",
   "/ministries",
   "/branches",

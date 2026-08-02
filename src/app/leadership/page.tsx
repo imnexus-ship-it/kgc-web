@@ -4,6 +4,7 @@ import { Award, Crown, Flame, Globe2, HeartHandshake, Users2, BookMarked, Quote 
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import LeaderCard from "@/components/cards/LeaderCard";
+import EmptyState from "@/components/ui/EmptyState";
 import { FacebookIcon } from "@/components/ui/SocialIcons";
 import { leadership, generalOverseer } from "@/data/leadership";
 import { churchInfo } from "@/data/site";
@@ -100,7 +101,7 @@ export default function LeadershipPage() {
         </div>
 
         {/* Welcome message */}
-        <div className="container-app mt-16 max-w-3xl">
+        <div id="welcome-message" className="container-app mt-16 max-w-3xl scroll-mt-24">
           <SectionHeading eyebrow="A Word to You" title="General Overseer's Welcome Message" />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-text-muted">
             {welcomeParagraphs.map((para, i) => (
@@ -160,7 +161,7 @@ export default function LeadershipPage() {
 
         {/* Slogan */}
         <div className="container-app mt-14 max-w-3xl">
-          <div className="kente-rule mb-6 h-1 w-16 rounded-full" />
+          <div className="mb-6 h-1 w-16 rounded-full bg-secondary" />
           <p className="font-display text-xl italic text-primary-dark">
             &ldquo;{churchInfo.slogan}&rdquo;
           </p>
@@ -174,13 +175,21 @@ export default function LeadershipPage() {
             title="Pastors & Leaders"
             align="center"
             className="mx-auto"
-            description="Structural placeholders below will be replaced with our verified leadership roster."
           />
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((leader) => (
-              <LeaderCard key={leader.slug} leader={leader} />
-            ))}
-          </div>
+          {rest.length > 0 ? (
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((leader) => (
+                <LeaderCard key={leader.slug} leader={leader} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12">
+              <EmptyState
+                title="More of our team, coming soon"
+                description="The rest of our pastors and leaders will appear here once verified profiles are supplied."
+              />
+            </div>
+          )}
         </div>
       </section>
     </>

@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { events } from "@/data/events";
 
 export default function AnnouncementBar() {
   const [visible, setVisible] = useState(true);
+  const featured = events[0];
 
-  if (!visible) return null;
+  if (!visible || !featured) return null;
 
   return (
     <div className="relative bg-primary-dark text-white">
@@ -16,8 +18,8 @@ export default function AnnouncementBar() {
           <span className="font-semibold text-secondary-light">
             Save the date:
           </span>{" "}
-          Annual Thanksgiving Service —{" "}
-          <Link href="/events/annual-thanksgiving-service" className="underline underline-offset-2 hover:text-secondary-light">
+          {featured.title} —{" "}
+          <Link href={`/events/${featured.slug}`} className="underline underline-offset-2 hover:text-secondary-light">
             details &amp; registration
           </Link>
         </p>

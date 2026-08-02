@@ -1,38 +1,28 @@
 import type { Testimony } from "@/types";
 
 /**
- * Sample testimonies for carousel/demo purposes. Replace with real,
- * consented testimonies submitted through the Testimony form.
+ * TESTIMONIES — currently empty.
+ *
+ * No testimony has been verified and consented for publication yet, so
+ * this array intentionally contains no records. Do not add placeholder or
+ * invented testimonies here — the Testimonies page and homepage section
+ * automatically show a polished empty state whenever this array is empty,
+ * and switch to the full listing the moment real entries are added below.
+ *
+ * HOW TO ADD A VERIFIED TESTIMONY LATER
+ * -----------------------------------
+ * Add a new object to the array following the `Testimony` type, e.g.:
+ *
+ * {
+ *   id: "t1",
+ *   name: "Verified name, or omit and set isAnonymous: true",
+ *   excerpt: "A short, verified, consented quote.",
+ *   fullText: "The full verified, consented testimony.",
+ *   isAnonymous: false,
+ *   dateSubmitted: "2026-04-12",
+ * }
+ *
+ * Only add a testimony once it has been verified and the submitter has
+ * consented to publication. Do not invent any of these fields.
  */
-export const testimonies: Testimony[] = [
-  {
-    id: "t1",
-    name: "[Placeholder Name]",
-    excerpt:
-      "\"God's grace met me at my lowest point and gave me a new beginning at Kingdom Grace Chapel.\"",
-    fullText:
-      "[Placeholder testimony — replace with a verified, consented submission.]",
-    isAnonymous: false,
-    dateSubmitted: "2026-04-12",
-  },
-  {
-    id: "t2",
-    name: "Anonymous",
-    excerpt:
-      "\"Through this church family, I found healing, community and purpose.\"",
-    fullText:
-      "[Placeholder testimony — replace with a verified, consented submission.]",
-    isAnonymous: true,
-    dateSubmitted: "2026-03-02",
-  },
-  {
-    id: "t3",
-    name: "[Placeholder Name]",
-    excerpt:
-      "\"I came in searching and left transformed. Kingdom Grace Chapel is truly home.\"",
-    fullText:
-      "[Placeholder testimony — replace with a verified, consented submission.]",
-    isAnonymous: false,
-    dateSubmitted: "2026-02-14",
-  },
-];
+export const testimonies: Testimony[] = [];

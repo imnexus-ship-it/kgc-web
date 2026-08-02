@@ -15,9 +15,6 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-primary-dark py-20 text-white sm:py-24">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.05]">
-        <div className="kente-rule h-full w-full" />
-      </div>
       <div className="container-app relative">
         <div className="[&_a]:text-white/60 [&_a:hover]:text-white [&_span]:text-white">
           <Breadcrumb items={breadcrumb} />

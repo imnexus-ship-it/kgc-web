@@ -1,108 +1,90 @@
 import Image from "next/image";
-import { ArrowRight, PlayCircle, Radio, Clock, MapPin } from "lucide-react";
+import { MapPin, PlayCircle, Clock } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { churchInfo } from "@/data/site";
+import { branches } from "@/data/branches";
 
 export default function HeroSection() {
   const sundayService = churchInfo.serviceTimes.find(
     (s) => s.day.toLowerCase() === "sunday"
   );
+  const headquarters = branches.find((b) => b.isHeadquarters);
 
   return (
-    <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-primary-dark text-white sm:min-h-[92vh]">
+    <section className="relative overflow-hidden bg-primary-dark pb-24 pt-16 text-white sm:pb-32 sm:pt-20">
       <div className="absolute inset-0">
         <Image
           src="/images/hero/hero-1.jpg"
           alt="Worship gathering at Kingdom Grace Chapel"
           fill
           priority
-          className="object-cover grayscale contrast-[0.92]"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 to-primary-dark/30" />
       </div>
 
-      <div className="container-app relative z-10 pb-16 pt-28 sm:pb-24">
-        <div className="max-w-3xl">
+      <div className="container-app relative z-10">
+        <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary-light">
-            Church Love, Faith Love
+            Welcome to {churchInfo.name}
           </p>
-          <h1 className="mt-6 font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
-            Welcome To Our Church
+          <h1 className="mt-4 font-display text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
+            {churchInfo.tagline}
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            At Kingdom Grace Chapel, we celebrate grace, community and the hope of Christ. Join us for worship, live streaming and ministry that helps you grow in faith and purpose.
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
+            A Christ-centred family where lives are transformed, faith is
+            strengthened and people are equipped to fulfil their God-given
+            purpose.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href="/new-here" size="lg">
-              I&apos;m New Here
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button href="/new-here" icon={<MapPin className="h-4 w-4" aria-hidden />}>
+              Plan Your Visit
             </Button>
             <Button
               href="/watch-live"
-              size="lg"
               variant="outline"
-              icon={<Radio className="h-4 w-4" aria-hidden />}
+              icon={<PlayCircle className="h-4 w-4" aria-hidden />}
             >
-              Watch Live
+              Watch Online
             </Button>
           </div>
-        </div>
 
-        <div className="mt-12 max-w-5xl rounded-[2rem] bg-white/95 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur-sm sm:p-8">
-          <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-            <div className="relative overflow-hidden rounded-3xl bg-primary text-white">
-              <div className="absolute inset-0 opacity-90 bg-gradient-to-br from-secondary to-primary" />
-              <div className="relative flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-white">
-                  <PlayCircle className="h-8 w-8" aria-hidden />
-                </div>
-                <p className="text-sm uppercase tracking-[0.3em] text-secondary-light">
-                  Live Stream
-                </p>
-                <p className="text-base leading-snug text-white/90">
-                  {sundayService
-                    ? `Every ${sundayService.day} at ${sundayService.displayTime ?? sundayService.time}`
-                    : "Sunday service time to be confirmed"}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between gap-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary">
-                  Join the Sunday Live Stream
-                </p>
-                <h2 className="mt-4 text-3xl font-semibold text-primary-dark sm:text-4xl">
-                  Worship, prayer and the Word live from KGC
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Tune in for powerful worship, inspiring teaching and a warm welcome from anywhere in the world.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Button href="/watch-live" size="md">
-                  Join Now
-                </Button>
-                <Button href="/sermons" variant="ghost" size="md" icon={<ArrowRight className="h-4 w-4" aria-hidden />}>
-                  Past Messages
-                </Button>
-              </div>
-            </div>
+          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/80">
+            {sundayService && (
+              <span className="flex items-center gap-2">
+                <Clock className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-white">
+                    Sundays
+                  </span>
+                  {sundayService.displayTime ?? sundayService.time}
+                </span>
+              </span>
+            )}
+            {headquarters && (
+              <span className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-white">
+                    {headquarters.displayName}
+                  </span>
+                  {headquarters.address}
+                </span>
+              </span>
+            )}
           </div>
         </div>
+      </div>
 
-        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/80">
-          {sundayService && (
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-secondary" aria-hidden />
-              {sundayService.day} · {sundayService.time}
-            </span>
-          )}
-          <span className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-secondary" aria-hidden />
-            {churchInfo.headquarters.address}
-          </span>
+      <div className="container-app relative z-10 mt-10 flex justify-end sm:absolute sm:inset-x-0 sm:bottom-10 sm:mt-0">
+        <div className="rounded-2xl border border-secondary/60 bg-primary-dark/80 px-6 py-4 text-center shadow-lg backdrop-blur-sm">
+          <p className="font-display text-3xl text-secondary">
+            {churchInfo.yearsSinceFounding}+
+          </p>
+          <p className="mt-1 max-w-[8rem] text-[10px] uppercase leading-snug tracking-[0.15em] text-white/80">
+            Years of God&apos;s Faithfulness
+          </p>
         </div>
       </div>
     </section>

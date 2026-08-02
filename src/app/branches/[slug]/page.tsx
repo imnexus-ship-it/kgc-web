@@ -9,7 +9,7 @@ import ServiceSchedule from "@/components/ui/ServiceSchedule";
 import EventCard from "@/components/cards/EventCard";
 import { branches } from "@/data/branches";
 import { events } from "@/data/events";
-import { getLeaderBySlug } from "@/lib/utils";
+import { getLeaderBySlug, getBranchMapQuery, getMapEmbedUrl } from "@/lib/utils";
 import { branchSchema } from "@/lib/structuredData";
 
 export function generateStaticParams() {
@@ -203,9 +203,22 @@ export default async function BranchDetailPage({
               )}
             </div>
 
-            <div className="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-grey-light bg-white text-center text-sm text-text-muted">
-              Map embed placeholder
+            <div className="overflow-hidden rounded-2xl border border-grey-light">
+              <iframe
+                title={`Map of ${branch.displayName}`}
+                src={getMapEmbedUrl(getBranchMapQuery(branch), branch.address ? 15 : 13)}
+                className="aspect-square w-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
+            {!branch.address && (
+              <p className="mt-2 text-xs text-text-muted">
+                An exact street address hasn&apos;t been verified for this
+                branch yet — map centred on {branch.area}, {branch.city}.
+              </p>
+            )}
           </aside>
         </div>
       </section>

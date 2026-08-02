@@ -1,61 +1,34 @@
 import type { ChurchEvent } from "@/types";
 
 /**
- * Events. All entries below are structural placeholders — replace
- * with verified upcoming and past programme details.
+ * EVENTS — currently empty.
+ *
+ * No event has been verified yet, so this array intentionally contains no
+ * records. Do not add placeholder or invented events here — the Events
+ * page and homepage section automatically show a polished empty state
+ * whenever this array is empty, and switch to the full listing the moment
+ * real entries are added below.
+ *
+ * HOW TO ADD A VERIFIED EVENT LATER
+ * -----------------------------------
+ * Add a new object to the array following the `ChurchEvent` type, e.g.:
+ *
+ * {
+ *   slug: "annual-thanksgiving-service",
+ *   title: "Annual Thanksgiving Service",  // verified title
+ *   image: "/images/events/thanksgiving.jpg",
+ *   startDate: "2026-08-16",               // verified ISO date
+ *   time: "10:00 AM – 1:00 PM",            // verified display time
+ *   venue: "Kingdom Grace Chapel — Headquarters",
+ *   description: "A verified summary of the event.",
+ *   category: "Worship",                   // one of the EventCategory options
+ *   contactPerson: "Verified contact name, once supplied",
+ * }
+ *
+ * Only add an event once its title, date, time, venue and description have
+ * been verified. Do not invent any of these fields.
  */
-export const events: ChurchEvent[] = [
-  {
-    slug: "annual-thanksgiving-service",
-    title: "Annual Thanksgiving Service",
-    image: "/images/events/event-1.svg",
-    startDate: "2026-08-16",
-    time: "Time to be confirmed",
-    venue: "Kingdom Grace Chapel — Headquarters",
-    description:
-      "[Placeholder description — replace with verified event details.]",
-    category: "Worship",
-    contactPerson: "[Placeholder contact person]",
-  },
-  {
-    slug: "youth-conference",
-    title: "Youth Conference",
-    image: "/images/events/event-2.svg",
-    startDate: "2026-09-05",
-    endDate: "2026-09-06",
-    time: "Time to be confirmed",
-    venue: "Kingdom Grace Chapel — Headquarters",
-    description:
-      "[Placeholder description — replace with verified event details.]",
-    category: "Youth",
-    contactPerson: "[Placeholder contact person]",
-  },
-  {
-    slug: "community-outreach-day",
-    title: "Community Outreach Day",
-    image: "/images/events/event-3.svg",
-    startDate: "2026-09-19",
-    time: "Time to be confirmed",
-    venue: "[Placeholder venue]",
-    description:
-      "[Placeholder description — replace with verified event details.]",
-    category: "Outreach",
-    contactPerson: "[Placeholder contact person]",
-  },
-  {
-    slug: "prayer-and-fasting-week",
-    title: "Prayer & Fasting Week",
-    image: "/images/events/event-4.svg",
-    startDate: "2026-10-05",
-    endDate: "2026-10-11",
-    time: "Details to be confirmed",
-    venue: "Kingdom Grace Chapel — Headquarters",
-    description:
-      "[Placeholder description — replace with verified event details.]",
-    category: "Prayer",
-    contactPerson: "[Placeholder contact person]",
-  },
-];
+export const events: ChurchEvent[] = [];
 
 export const eventCategories = Array.from(
   new Set(events.map((e) => e.category))

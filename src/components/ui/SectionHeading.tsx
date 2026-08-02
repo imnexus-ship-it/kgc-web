@@ -45,7 +45,7 @@ export default function SectionHeading({
       </h2>
       <div
         className={cn(
-          "kente-rule mt-4 h-1 w-16 rounded-full",
+          "mt-4 h-1 w-16 rounded-full bg-secondary",
           align === "center" && "mx-auto"
         )}
       />

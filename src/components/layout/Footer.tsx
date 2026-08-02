@@ -1,20 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Mail, Phone, Inbox, ExternalLink } from "lucide-react";
+import { MapPin, Mail, Phone, Inbox } from "lucide-react";
 import { churchInfo } from "@/data/site";
 import {
   footerQuickLinks,
-  footerConnectLinks,
-  footerMessagesLinks,
+  footerSupportLinks,
   footerLegalLinks,
 } from "@/data/navigation";
 import SocialLinks from "./SocialLinks";
-import NewsletterForm from "@/components/forms/NewsletterForm";
 
 export default function Footer() {
   return (
     <footer className="bg-primary-dark text-white">
-      <div className="kente-rule" />
+      <div className="h-1.5 bg-secondary" />
       <div className="container-app grid gap-12 sm:grid-cols-2 lg:grid-cols-5 py-16">
         <div>
           <div className="flex items-center gap-3">
@@ -35,11 +33,10 @@ export default function Footer() {
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/70">
-            A Christ-centred family in {churchInfo.country} with{" "}
-            {churchInfo.branchCountApprox}+ branches, welcoming all who seek
-            God&apos;s grace and purpose.
+            {churchInfo.name} exists to win souls, transform lives and raise
+            responsible citizens and transformational ambassadors through the
+            Gospel of Grace.
           </p>
-          <SocialLinks links={churchInfo.social} className="mt-6" />
         </div>
 
         <div>
@@ -59,10 +56,10 @@ export default function Footer() {
 
         <div>
           <h3 className="font-display text-base text-secondary-light">
-            Connect
+            Support
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-            {footerConnectLinks.map((link) => (
+            {footerSupportLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-white">
                   {link.label}
@@ -70,7 +67,13 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 space-y-3 text-sm text-white/75">
+        </div>
+
+        <div>
+          <h3 className="font-display text-base text-secondary-light">
+            Contact Info
+          </h3>
+          <div className="mt-4 space-y-3 text-sm text-white/75">
             <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
               {churchInfo.headquarters.address}
@@ -98,59 +101,27 @@ export default function Footer() {
 
         <div>
           <h3 className="font-display text-base text-secondary-light">
-            Messages
+            Follow Us
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-            {footerMessagesLinks.map((link) =>
-              link.external ? (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 hover:text-white"
-                  >
-                    {link.label}
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                  </a>
-                </li>
-              ) : (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              )
-            )}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="font-display text-base text-secondary-light">
-            Stay Connected
-          </h3>
-          <p className="mt-4 text-sm text-white/75">
-            Subscribe for sermon releases, event updates and news from
-            Kingdom Grace Chapel.
-          </p>
-          <div className="mt-4">
-            <NewsletterForm light />
-          </div>
+          <SocialLinks links={churchInfo.social} className="mt-4" />
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-app flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/60 sm:flex-row">
+        <div className="container-app flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/60 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {churchInfo.name}. All rights
             reserved.
           </p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {footerLegalLinks.map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-white">
                 {link.label}
               </Link>
             ))}
+            <span className="font-signature text-base italic text-secondary-light">
+              {churchInfo.slogan}
+            </span>
           </div>
         </div>
       </div>

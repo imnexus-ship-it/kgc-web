@@ -1,4 +1,4 @@
-import type { ServiceTime } from "@/types";
+import type { Branch, ServiceTime } from "@/types";
 import { branches } from "@/data/branches";
 import { leadership } from "@/data/leadership";
 import { ministries } from "@/data/ministries";
@@ -66,4 +66,25 @@ export function getBranchBySlug(slug?: string) {
 export function getMinistryBySlug(slug?: string) {
   if (!slug) return undefined;
   return ministries.find((m) => m.slug === slug);
+}
+
+/**
+ * No-API-key Google Maps embed URL for a text query (address or area/city).
+ * Uses the classic `output=embed` endpoint, which works for any public
+ * search query without a Google Cloud API key or billing account.
+ */
+export function getMapEmbedUrl(query: string, zoom = 14) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
+}
+
+/**
+ * Best available location query for a branch: its verified street address
+ * if one exists, otherwise its area/city/region — an approximate area,
+ * since no exact street address has been verified for that branch yet.
+ */
+export function getBranchMapQuery(branch: Branch) {
+  if (branch.address) {
+    return /ghana/i.test(branch.address) ? branch.address : `${branch.address}, Ghana`;
+  }
+  return `${branch.area}, ${branch.city}, ${branch.region}, Ghana`;
 }

@@ -4,6 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import SocialLinks from "@/components/layout/SocialLinks";
 import { churchInfo, instagramHandle } from "@/data/site";
+import { getMapEmbedUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -61,8 +62,15 @@ export default function ContactPage() {
                 Instagram: {instagramHandle}
               </p>
             </div>
-            <div className="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-grey-light bg-background-soft text-center text-sm text-text-muted">
-              Map embed placeholder
+            <div className="overflow-hidden rounded-2xl border border-grey-light">
+              <iframe
+                title={`Map of ${churchInfo.headquarters.address}`}
+                src={getMapEmbedUrl(churchInfo.headquarters.address, 15)}
+                className="aspect-square w-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </div>
 

@@ -25,10 +25,8 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-white/95 shadow-md backdrop-blur"
-          : "bg-white/90 backdrop-blur-sm"
+        "sticky top-0 z-50 w-full bg-primary-dark transition-shadow duration-300",
+        scrolled && "shadow-md"
       )}
     >
       <div className="container-app flex h-20 items-center justify-between">
@@ -44,10 +42,10 @@ export default function Header() {
             />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-display text-sm text-primary-dark sm:text-lg">
+            <span className="font-display text-sm text-white sm:text-lg">
               {churchInfo.name}
             </span>
-            <span className="hidden text-[11px] uppercase tracking-[0.15em] text-secondary md:inline">
+            <span className="hidden text-[11px] uppercase tracking-[0.15em] text-secondary-light md:inline">
               {churchInfo.slogan}
             </span>
           </span>
@@ -66,7 +64,7 @@ export default function Header() {
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-text-dark hover:bg-primary/5 hover:text-primary"
+                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
                 aria-expanded={item.children ? openDropdown === item.label : undefined}
                 aria-haspopup={item.children ? "true" : undefined}
               >
@@ -109,30 +107,23 @@ export default function Header() {
           <Button
             href="/watch-live"
             size="sm"
+            variant="accent"
             className="hidden lg:inline-flex"
             icon={<Radio className="h-4 w-4" aria-hidden />}
           >
             Watch Live
           </Button>
-          <Button
-            href="/give"
-            size="sm"
-            variant="secondary"
-            className="hidden lg:inline-flex"
-          >
-            Donate
-          </Button>
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-grey-light text-primary lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" aria-hidden />
           </button>
         </div>
       </div>
-      <div className="kente-rule--soft" />
+      <div className="h-px bg-secondary/50" />
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>

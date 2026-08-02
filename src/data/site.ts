@@ -56,6 +56,7 @@ export const churchInfo: ChurchInfo = {
     isPlaceholderAddress: false,
   },
   branchCountApprox: 10,
+  yearsSinceFounding: 34,
   contact: {
     phone: "+233 24 463 4135",
     phoneLink: "tel:+233244634135",

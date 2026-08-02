@@ -2,11 +2,13 @@
 
 :root {
   /* Core brand palette — edit here to re-theme the entire site */
-  --color-primary: #102a56;
-  --color-primary-dark: #071a38;
-  --color-primary-light: #1c3e73;
+  --color-primary: #10203f;
+  --color-primary-dark: #081120;
+  --color-primary-light: #1d3157;
   --color-secondary: #d4a72c;
-  --color-secondary-light: #f3d77a;
+  --color-secondary-light: #f0cf76;
+  --color-accent: #8e1b4d;
+  --color-accent-light: #b23568;
   --color-background: #ffffff;
   --color-background-soft: #f7f5ef;
   --color-charcoal: #22201c;
@@ -24,6 +26,8 @@
   --color-primary-light: var(--color-primary-light);
   --color-secondary: var(--color-secondary);
   --color-secondary-light: var(--color-secondary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
   --color-background: var(--color-background);
   --color-background-soft: var(--color-background-soft);
   --color-charcoal: var(--color-charcoal);
@@ -62,6 +66,12 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+}
+
+.font-signature {
+  font-family: var(--font-signature), cursive;
+  font-weight: 600;
 }
 
 /* Visible focus states for keyboard navigation, applied globally */
@@ -89,34 +99,6 @@ select:focus-visible,
 }
 .skip-link:focus {
   left: 0;
-}
-
-/* Kente-inspired woven accent — the site's signature graphic motif.
-   A restrained nod to Ghanaian textile pattern, used only as a thin
-   divider/border accent, never as a background print. */
-.kente-rule {
-  height: 6px;
-  width: 100%;
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--color-secondary) 0px,
-    var(--color-secondary) 6px,
-    var(--color-primary) 6px,
-    var(--color-primary) 12px
-  );
-  opacity: 0.9;
-}
-
-.kente-rule--soft {
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--color-secondary-light) 0px,
-    var(--color-secondary-light) 5px,
-    transparent 5px,
-    transparent 10px
-  );
-  height: 4px;
-  opacity: 0.6;
 }
 
 .container-app {

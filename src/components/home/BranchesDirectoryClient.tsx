@@ -13,6 +13,8 @@ import {
   matchesBranchFilter,
   type BranchFilterValue,
 } from "@/data/branches";
+import { churchInfo } from "@/data/site";
+import { getMapEmbedUrl } from "@/lib/utils";
 
 export default function BranchesDirectoryClient() {
   const [query, setQuery] = useState("");
@@ -82,12 +84,21 @@ export default function BranchesDirectoryClient() {
             </div>
           </div>
 
-          <div className="mt-6 flex aspect-[21/9] w-full items-center justify-center rounded-2xl border border-dashed border-grey-light bg-background-soft text-sm text-text-muted">
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4" aria-hidden />
-              Interactive branch map placeholder — connect Google Maps or Mapbox here.
-            </span>
+          <div className="mt-6 overflow-hidden rounded-2xl border border-grey-light">
+            <iframe
+              title="Map centred on Kingdom Grace Chapel headquarters, Weija"
+              src={getMapEmbedUrl(churchInfo.headquarters.address, 10)}
+              className="aspect-[21/9] w-full"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-text-muted">
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            Centred on our Weija headquarters — open a branch below for
+            directions to that specific location.
+          </p>
 
           {filtered.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -4,7 +4,7 @@ import type { ServiceTime } from "@/types";
 export default function ServiceCard({ service }: { service: ServiceTime }) {
   return (
     <div className="group rounded-2xl border border-grey-light bg-white p-6 transition-shadow hover:shadow-lg">
-      <div className="kente-rule--soft mb-5 w-10 rounded-full" />
+      <div className="mb-5 h-1 w-10 rounded-full bg-secondary/60" />
       <h3 className="font-display text-xl text-primary-dark">
         {service.name}
       </h3>

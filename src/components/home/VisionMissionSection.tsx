@@ -1,59 +1,46 @@
-import Link from "next/link";
-import { ArrowRight, Target, Sparkles, Users, HeartHandshake } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { Users, Heart, Bird, Cross } from "lucide-react";
 import { churchInfo } from "@/data/site";
 
-const icons = [Users, Sparkles, HeartHandshake, Target];
+const missionIcons = [Users, Heart, Bird, Cross];
 
 export default function VisionMissionSection() {
   return (
     <section className="bg-primary-dark py-20 text-white sm:py-28">
-      <div className="container-app">
-        <SectionHeading
-          eyebrow="What We're Building Toward"
-          title="Our Vision and Mission"
-          light
-          align="center"
-          className="mx-auto"
-          description="Kingdom Grace Chapel exists to transform lives, develop people and take the message of God's grace to the world."
-        />
-
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-6 text-center sm:p-8">
+      <div className="container-app grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light">
             Our Vision
           </p>
-          <p className="mt-3 font-display text-xl leading-relaxed sm:text-2xl">
-            &ldquo;{churchInfo.vision}&rdquo;
+          <p className="mt-4 max-w-md text-xl leading-relaxed text-white/90 sm:text-2xl">
+            {churchInfo.vision}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {churchInfo.mission.map((point, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <div
-                key={point.title}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/15 text-secondary-light">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-display text-lg">{point.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  {point.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light">
+            Our Mission
+          </p>
 
-        <div className="mt-10 text-center">
-          <Link
-            href="/about/vision"
-            className="inline-flex items-center gap-2 font-semibold text-secondary-light hover:text-secondary"
-          >
-            Read Our Full Vision &amp; Mission <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          <div className="relative mt-8 grid grid-cols-4 gap-3">
+            <div className="absolute left-5 right-5 top-5 h-px bg-white/15" />
+            {churchInfo.mission.map((point, i) => {
+              const Icon = missionIcons[i % missionIcons.length];
+              return (
+                <div
+                  key={point.title}
+                  className="relative flex flex-col items-center text-center"
+                >
+                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-secondary bg-primary-dark text-sm font-bold text-secondary">
+                    {i + 1}
+                  </span>
+                  <Icon className="mt-3 h-5 w-5 text-secondary-light" aria-hidden />
+                  <p className="mt-2 text-xs leading-snug text-white/80">
+                    {point.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import MinistryCard from "@/components/cards/MinistryCard";
+import EmptyState from "@/components/ui/EmptyState";
 import { ministries } from "@/data/ministries";
 
 export const metadata: Metadata = {
@@ -19,10 +20,19 @@ export default function MinistriesPage() {
       />
 
       <section className="py-20 sm:py-28">
-        <div className="container-app grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {ministries.map((ministry) => (
-            <MinistryCard key={ministry.slug} ministry={ministry} />
-          ))}
+        <div className="container-app">
+          {ministries.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {ministries.map((ministry) => (
+                <MinistryCard key={ministry.slug} ministry={ministry} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="Ministries coming soon"
+              description="Our ministry list is being finalised — check back soon."
+            />
+          )}
         </div>
       </section>
     </>

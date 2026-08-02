@@ -64,6 +64,8 @@ export interface ChurchInfo {
     isPlaceholderAddress: boolean;
   };
   branchCountApprox: number;
+  /** Sourced from the General Overseer's verified bio ("established more than 34 years ago"). */
+  yearsSinceFounding: number;
   contact: {
     phone: string;
     phoneLink: string;

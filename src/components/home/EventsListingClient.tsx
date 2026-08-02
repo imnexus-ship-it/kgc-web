@@ -81,6 +81,11 @@ export default function EventsListingClient() {
                 <EventCard key={event.slug} event={event} />
               ))}
             </div>
+          ) : events.length === 0 ? (
+            <EmptyState
+              title="No events published yet"
+              description="Check back soon for upcoming programmes and gatherings."
+            />
           ) : (
             <EmptyState
               title="No events match this category"
