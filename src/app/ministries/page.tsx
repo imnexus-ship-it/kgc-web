@@ -3,6 +3,7 @@ import PageHero from "@/components/ui/PageHero";
 import MinistryCard from "@/components/cards/MinistryCard";
 import EmptyState from "@/components/ui/EmptyState";
 import { ministries } from "@/data/ministries";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Ministries",
@@ -19,12 +20,14 @@ export default function MinistriesPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Ministries" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app">
           {ministries.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {ministries.map((ministry) => (
-                <MinistryCard key={ministry.slug} ministry={ministry} />
+              {ministries.map((ministry, i) => (
+                <Reveal key={ministry.slug} delay={Math.min(i * 110, 550)}>
+                  <MinistryCard ministry={ministry} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -34,7 +37,7 @@ export default function MinistriesPage() {
             />
           )}
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

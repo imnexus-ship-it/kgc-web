@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Send, Loader2 } from "lucide-react";
 import { Field, inputClass } from "./FormField";
 import { submitEventRegistration } from "@/lib/actions";
 import { branches } from "@/data/branches";
@@ -44,7 +44,7 @@ export default function EventRegistrationForm({ eventTitle }: { eventTitle: stri
 
   if (status === "success") {
     return (
-      <div role="status" className="flex items-start gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-6">
+      <div role="status" className="animate-scale-in flex items-start gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-6">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
         <p className="text-sm text-primary-dark">{message}</p>
       </div>
@@ -86,10 +86,17 @@ export default function EventRegistrationForm({ eventTitle }: { eventTitle: stri
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-60"
       >
-        {isSubmitting ? "Registering…" : "Register"}
-        <Send className="h-4 w-4" aria-hidden />
+        {isSubmitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            {"Registering…"}
+          </>
+        ) : (
+          "Register"
+        )}
+        {!isSubmitting && <Send className="h-4 w-4" aria-hidden />}
       </button>
     </form>
   );

@@ -24,7 +24,7 @@ export default function FilterSelect({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-full border border-grey-light bg-white px-4 py-3 text-sm text-text-dark focus:border-primary"
+        className="w-full cursor-pointer rounded-full border border-grey-light bg-white px-4 py-3 text-sm text-text-dark shadow-xs transition-[border-color,box-shadow] duration-300 ease-out-soft hover:border-primary/40 focus:border-primary focus:shadow-md"
       >
         <option value="">{label}</option>
         {options.map((opt) => (

@@ -3,6 +3,7 @@ import { Gift, Smartphone, Landmark, Globe2, ShieldCheck, Mail } from "lucide-re
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Give",
@@ -33,7 +34,7 @@ export default function GivePage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Give" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <SectionHeading eyebrow="Why We Give" title="Giving as an Act of Worship" />
@@ -99,7 +100,7 @@ export default function GivePage() {
             </div>
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

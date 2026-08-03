@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const inputClasses =
-  "w-full rounded-xl border bg-white px-4 py-3 text-sm text-text-dark placeholder:text-text-muted focus:border-primary";
+  "w-full rounded-xl border bg-white px-4 py-3 text-sm text-text-dark placeholder:text-text-muted " +
+  "shadow-xs transition-[border-color,box-shadow] duration-300 ease-out-soft " +
+  "hover:border-primary/40 focus:border-primary focus:shadow-md";
 
 export function Field({
   label,
@@ -28,7 +30,7 @@ export function Field({
       {children}
       {hint && !error && <p className="mt-1 text-xs text-text-muted">{hint}</p>}
       {error && (
-        <p role="alert" className="mt-1 text-xs text-red-600">
+        <p role="alert" className="animate-fade-down mt-1 text-xs text-red-600">
           {error}
         </p>
       )}

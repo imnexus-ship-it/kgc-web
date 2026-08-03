@@ -3,6 +3,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import NewMemberForm from "@/components/forms/NewMemberForm";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Become a Member",
@@ -19,7 +20,7 @@ export default function MembershipPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Become a Member" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div>
             <SectionHeading eyebrow="Why Join" title="What Membership Means" />
@@ -35,7 +36,7 @@ export default function MembershipPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

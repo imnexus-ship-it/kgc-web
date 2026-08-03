@@ -6,6 +6,7 @@ import HomeDashboardSection from "@/components/home/HomeDashboardSection";
 import MinistriesSection from "@/components/home/MinistriesSection";
 import BranchesSection from "@/components/home/BranchesSection";
 import PrayerCTASection from "@/components/home/PrayerCTASection";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -16,13 +17,27 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* The hero animates on load rather than on scroll — it is already
+          in view, so a scroll-triggered reveal would never fire. */}
       <HeroSection />
-      <WelcomeMessageSection />
-      <VisionMissionSection />
-      <HomeDashboardSection />
-      <MinistriesSection />
-      <BranchesSection />
-      <PrayerCTASection />
+      <Reveal>
+        <WelcomeMessageSection />
+      </Reveal>
+      <Reveal>
+        <VisionMissionSection />
+      </Reveal>
+      <Reveal>
+        <HomeDashboardSection />
+      </Reveal>
+      <Reveal>
+        <MinistriesSection />
+      </Reveal>
+      <Reveal>
+        <BranchesSection />
+      </Reveal>
+      <Reveal>
+        <PrayerCTASection />
+      </Reveal>
     </>
   );
 }

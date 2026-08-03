@@ -16,10 +16,15 @@ export default function LoadingSkeleton({
           key={i}
           aria-hidden
           className={cn(
-            "animate-pulse rounded-2xl bg-grey-light/70",
+            // `relative overflow-hidden` contains the sweeping highlight below.
+            "relative overflow-hidden rounded-2xl bg-grey-light/70",
             className ?? "h-48 w-full"
           )}
-        />
+        >
+          {/* Shimmer sweep. Falls back to a static block under
+              prefers-reduced-motion via the global animation override. */}
+          <div className="animate-shimmer absolute inset-0 bg-linear-to-r from-transparent via-white/55 to-transparent" />
+        </div>
       ))}
     </>
   );

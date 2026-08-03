@@ -6,6 +6,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { testimonies } from "@/data/testimonies";
 import { formatDate } from "@/lib/utils";
 import { Quote } from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Testimonies",
@@ -22,7 +23,7 @@ export default function TestimoniesPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Testimonies" }]}
       />
 
-      <section className="py-20">
+      <Reveal as="section" className="py-20">
         <div className="container-app">
           <SectionHeading eyebrow="Recent Stories" title="Testimonies From Our Church Family" />
           {testimonies.length > 0 ? (
@@ -51,16 +52,16 @@ export default function TestimoniesPage() {
             </div>
           )}
         </div>
-      </section>
+      </Reveal>
 
-      <section className="bg-background-soft py-20 sm:py-28">
+      <Reveal as="section" className="bg-background-soft py-20 sm:py-28">
         <div className="container-app max-w-2xl">
           <SectionHeading eyebrow="Share Your Story" title="Submit Your Testimony" />
           <div className="mt-8">
             <TestimonyForm />
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

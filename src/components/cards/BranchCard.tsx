@@ -8,7 +8,7 @@ export default function BranchCard({ branch }: { branch: Branch }) {
   const pastor = getLeaderBySlug(branch.pastorSlug);
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-grey-light bg-white transition-shadow hover:shadow-lg">
+    <article className="hover-lift group overflow-hidden rounded-2xl border border-grey-light bg-white shadow-sm hover:border-secondary/40">
       <div className="relative aspect-[16/10] overflow-hidden bg-primary">
         <Image
           src={branch.image}

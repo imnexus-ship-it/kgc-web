@@ -11,6 +11,7 @@ import { branches } from "@/data/branches";
 import { events } from "@/data/events";
 import { getLeaderBySlug, getBranchMapQuery, getMapEmbedUrl } from "@/lib/utils";
 import { branchSchema } from "@/lib/structuredData";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return branches.map((b) => ({ slug: b.slug }));
@@ -59,7 +60,7 @@ export default async function BranchDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
@@ -221,7 +222,7 @@ export default async function BranchDetailPage({
             )}
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

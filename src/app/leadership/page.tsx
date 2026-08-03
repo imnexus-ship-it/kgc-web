@@ -9,6 +9,7 @@ import { FacebookIcon } from "@/components/ui/SocialIcons";
 import { leadership, generalOverseer } from "@/data/leadership";
 import { churchInfo } from "@/data/site";
 import { personSchema } from "@/lib/structuredData";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: generalOverseer.name,
@@ -43,7 +44,7 @@ export default function LeadershipPage() {
       />
 
       {/* Featured: Founder and General Overseer */}
-      <section className="py-20 sm:py-24">
+      <Reveal as="section" className="py-20 sm:py-24">
         <div className="container-app grid gap-12 lg:grid-cols-5 lg:items-start">
           <div className="lg:col-span-2">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl bg-primary shadow-xl">
@@ -166,9 +167,9 @@ export default function LeadershipPage() {
             &ldquo;{churchInfo.slogan}&rdquo;
           </p>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="bg-background-soft py-20 sm:py-24">
+      <Reveal as="section" className="bg-background-soft py-20 sm:py-24">
         <div className="container-app">
           <SectionHeading
             eyebrow="Our Team"
@@ -178,8 +179,10 @@ export default function LeadershipPage() {
           />
           {rest.length > 0 ? (
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((leader) => (
-                <LeaderCard key={leader.slug} leader={leader} />
+              {rest.map((leader, i) => (
+                <Reveal key={leader.slug} delay={Math.min(i * 110, 550)}>
+                  <LeaderCard leader={leader} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -191,7 +194,7 @@ export default function LeadershipPage() {
             </div>
           )}
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

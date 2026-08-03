@@ -7,6 +7,7 @@ import EventCard from "@/components/cards/EventCard";
 import EmptyState from "@/components/ui/EmptyState";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { events, eventCategories } from "@/data/events";
+import Reveal from "@/components/ui/Reveal";
 
 export default function EventsListingClient() {
   const [category, setCategory] = useState("");
@@ -77,8 +78,10 @@ export default function EventsListingClient() {
         <div className="container-app">
           {filteredUpcoming.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredUpcoming.map((event) => (
-                <EventCard key={event.slug} event={event} />
+              {filteredUpcoming.map((event, i) => (
+                <Reveal key={event.slug} delay={Math.min(i * 110, 550)}>
+                  <EventCard event={event} />
+                </Reveal>
               ))}
             </div>
           ) : events.length === 0 ? (
@@ -100,8 +103,10 @@ export default function EventsListingClient() {
           <div className="container-app">
             <SectionHeading eyebrow="Look Back" title="Past Events" />
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {past.map((event) => (
-                <EventCard key={event.slug} event={event} />
+              {past.map((event, i) => (
+                <Reveal key={event.slug} delay={Math.min(i * 110, 550)}>
+                  <EventCard event={event} />
+                </Reveal>
               ))}
             </div>
           </div>

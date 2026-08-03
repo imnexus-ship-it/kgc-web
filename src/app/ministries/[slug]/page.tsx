@@ -8,6 +8,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import JoinMinistryForm from "@/components/forms/JoinMinistryForm";
 import { ministries } from "@/data/ministries";
 import { getLeaderBySlug } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return ministries.map((m) => ({ slug: m.slug }));
@@ -51,7 +52,7 @@ export default async function MinistryDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
@@ -151,7 +152,7 @@ export default async function MinistryDetailPage({
             </div>
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

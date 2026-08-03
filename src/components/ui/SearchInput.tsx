@@ -32,7 +32,7 @@ export default function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-full border border-grey-light bg-white py-3 pl-11 pr-4 text-sm text-text-dark placeholder:text-text-muted focus:border-primary"
+        className="w-full rounded-full border border-grey-light bg-white py-3 pl-11 pr-4 text-sm text-text-dark placeholder:text-text-muted shadow-xs transition-[border-color,box-shadow] duration-300 ease-out-soft hover:border-primary/40 focus:border-primary focus:shadow-md"
       />
     </div>
   );

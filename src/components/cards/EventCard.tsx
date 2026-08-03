@@ -9,7 +9,7 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
   const month = date.toLocaleDateString("en-GB", { month: "short" });
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-grey-light bg-white transition-shadow hover:shadow-lg">
+    <article className="hover-lift group overflow-hidden rounded-2xl border border-grey-light bg-white shadow-sm hover:border-secondary/40">
       <Link href={`/events/${event.slug}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-primary">
           <Image

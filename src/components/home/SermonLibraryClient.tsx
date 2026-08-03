@@ -23,6 +23,7 @@ import {
   bibleBooks,
 } from "@/data/sermons";
 import { formatDate } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 const PAGE_SIZE = 6;
 
@@ -246,8 +247,10 @@ export default function SermonLibraryClient() {
               {paged.length > 0 ? (
                 <>
                   <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {paged.map((sermon) => (
-                      <SermonCard key={sermon.slug} sermon={sermon} />
+                    {paged.map((sermon, i) => (
+                      <Reveal key={sermon.slug} delay={Math.min(i * 110, 550)}>
+                        <SermonCard sermon={sermon} />
+                      </Reveal>
                     ))}
                   </div>
                   <Pagination page={page} totalPages={totalPages} onChange={setPage} />

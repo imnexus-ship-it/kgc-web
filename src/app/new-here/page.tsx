@@ -5,6 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import BranchSelector from "@/components/forms/BranchSelector";
 import Button from "@/components/ui/Button";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "I'm New",
@@ -28,16 +29,16 @@ export default function NewHerePage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "I'm New" }]}
       />
 
-      <section className="py-20">
+      <Reveal as="section" className="py-20">
         <div className="container-app max-w-2xl">
           <SectionHeading eyebrow="Join Us" title="Service Times by Branch" />
           <div className="mt-8">
             <BranchSelector />
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="bg-background-soft py-20">
+      <Reveal as="section" className="bg-background-soft py-20">
         <div className="container-app max-w-3xl">
           <SectionHeading eyebrow="Good to Know" title="Frequently Asked Questions" />
           <div className="mt-10 space-y-6">
@@ -52,9 +53,9 @@ export default function NewHerePage() {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="py-20">
+      <Reveal as="section" className="py-20">
         <div className="container-app flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
           <HelpCircle className="h-8 w-8 text-secondary" aria-hidden />
           <h2 className="font-display text-2xl sm:text-3xl">
@@ -78,7 +79,7 @@ export default function NewHerePage() {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function SermonPlatformCard({
   ariaLabel,
 }: SermonPlatformCardProps) {
   return (
-    <div className="flex flex-col rounded-2xl border border-grey-light bg-white p-6 transition-shadow hover:shadow-lg sm:p-8">
+    <div className="hover-lift flex flex-col rounded-2xl border border-grey-light bg-white p-6 shadow-sm hover:border-secondary/40 sm:p-8">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         {icon}
       </span>

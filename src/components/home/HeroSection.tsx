@@ -18,26 +18,26 @@ export default function HeroSection() {
           alt="Worship gathering at Kingdom Grace Chapel"
           fill
           priority
-          className="object-cover"
+          className="motion-safe:animate-[scale-in_2s_var(--ease-out-quart)_both] object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 to-primary-dark/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary-dark/85 to-primary-dark/30" />
       </div>
 
       <div className="container-app relative z-10">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary-light">
+          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-secondary-light">
             Welcome to {churchInfo.name}
           </p>
-          <h1 className="mt-4 font-display text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
+          <h1 className="animate-fade-up mt-4 font-display text-3xl uppercase leading-tight [animation-delay:150ms] sm:text-4xl lg:text-5xl">
             {churchInfo.tagline}
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
+          <p className="animate-fade-up mt-5 max-w-md text-sm leading-relaxed text-white/80 [animation-delay:300ms] sm:text-base">
             A Christ-centred family where lives are transformed, faith is
             strengthened and people are equipped to fulfil their God-given
             purpose.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="animate-fade-up mt-8 flex flex-wrap gap-4 [animation-delay:450ms]">
             <Button href="/new-here" icon={<MapPin className="h-4 w-4" aria-hidden />}>
               Plan Your Visit
             </Button>
@@ -50,7 +50,7 @@ export default function HeroSection() {
             </Button>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/80">
+          <div className="animate-fade-up mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/80 [animation-delay:600ms]">
             {sundayService && (
               <span className="flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
@@ -98,7 +98,7 @@ export default function HeroSection() {
       </div>
 
       <div className="container-app relative z-10 mt-10 flex justify-end sm:absolute sm:inset-x-0 sm:bottom-10 sm:mt-0">
-        <div className="rounded-2xl border border-secondary/60 bg-primary-dark/80 px-6 py-4 text-center shadow-lg backdrop-blur-sm">
+        <div className="animate-scale-in rounded-2xl border border-secondary/60 bg-primary-dark/80 px-6 py-4 text-center shadow-xl backdrop-blur-sm [animation-delay:750ms]">
           <p className="font-display text-3xl text-secondary">
             {churchInfo.yearsSinceFounding}+
           </p>

@@ -64,17 +64,23 @@ export default function Header() {
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-white/85 transition-colors duration-300 hover:bg-white/10 hover:text-white"
                 aria-expanded={item.children ? openDropdown === item.label : undefined}
                 aria-haspopup={item.children ? "true" : undefined}
               >
                 {item.label}
                 {item.children && (
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-300",
+                      openDropdown === item.label && "rotate-180"
+                    )}
+                    aria-hidden
+                  />
                 )}
               </Link>
               {item.children && openDropdown === item.label && (
-                <div className="absolute left-0 top-full w-64 rounded-xl border border-grey-light bg-white p-2 shadow-lg">
+                <div className="animate-fade-down absolute left-0 top-full w-64 rounded-xl border border-grey-light bg-white p-2 shadow-xl">
                   {item.children.map((child) =>
                     child.external ? (
                       <a

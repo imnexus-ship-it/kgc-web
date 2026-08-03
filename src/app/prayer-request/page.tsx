@@ -3,6 +3,7 @@ import { HandHeart, Phone, Mail } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import PrayerForm from "@/components/forms/PrayerForm";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Prayer Request",
@@ -19,7 +20,7 @@ export default function PrayerRequestPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Prayer Request" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app max-w-2xl">
           <div className="mb-8 flex items-start gap-3 rounded-2xl border border-grey-light bg-background-soft p-5">
             <HandHeart className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
@@ -40,7 +41,7 @@ export default function PrayerRequestPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

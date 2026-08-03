@@ -15,6 +15,7 @@ import {
 } from "@/data/branches";
 import { churchInfo } from "@/data/site";
 import { getMapEmbedUrl } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 export default function BranchesDirectoryClient() {
   const [query, setQuery] = useState("");
@@ -102,8 +103,10 @@ export default function BranchesDirectoryClient() {
 
           {filtered.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((branch) => (
-                <BranchCard key={branch.slug} branch={branch} />
+              {filtered.map((branch, i) => (
+                <Reveal key={branch.slug} delay={Math.min(i * 110, 550)}>
+                  <BranchCard branch={branch} />
+                </Reveal>
               ))}
             </div>
           ) : (
