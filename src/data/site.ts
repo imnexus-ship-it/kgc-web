@@ -77,6 +77,18 @@ export const churchInfo: ChurchInfo = {
       url: "https://www.instagram.com/kingdomgracechapel/",
       label: "Kingdom Grace Chapel on Instagram (@kingdomgracechapel)",
     },
+    {
+      platform: "youtube",
+      url: "https://www.youtube.com/@KGCHQ",
+      label: "Kingdom Grace Chapel on YouTube (@KGCHQ)",
+    },
+    // TODO: Placeholder — the TikTok handle has NOT been verified. Confirm the
+    // real account URL with church leadership before the site goes live.
+    {
+      platform: "tiktok",
+      url: "https://www.tiktok.com/@kingdomgracechapel",
+      label: "Kingdom Grace Chapel on TikTok",
+    },
   ],
   serviceTimes: [
     {

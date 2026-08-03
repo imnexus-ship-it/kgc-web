@@ -12,8 +12,6 @@ export const mainNav: NavLink[] = [
       { label: "Church Leadership", href: "/leadership" },
     ],
   },
-  { label: "Ministries", href: "/ministries" },
-  { label: "Branches", href: "/branches" },
   {
     label: "Sermons",
     href: "/sermons",

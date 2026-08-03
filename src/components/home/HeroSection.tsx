@@ -62,17 +62,37 @@ export default function HeroSection() {
                 </span>
               </span>
             )}
-            {headquarters && (
-              <span className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-                <span>
-                  <span className="block font-semibold text-white">
-                    {headquarters.displayName}
+            {headquarters &&
+              (headquarters.googleMaps ? (
+                <a
+                  href={headquarters.googleMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${headquarters.displayName} location in Google Maps (opens in a new tab)`}
+                  className="group flex items-center gap-2 rounded-lg transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
+                >
+                  <MapPin
+                    className="h-4 w-4 shrink-0 text-secondary transition-transform group-hover:scale-110"
+                    aria-hidden
+                  />
+                  <span>
+                    <span className="block font-semibold text-white underline decoration-secondary/50 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary">
+                      {headquarters.displayName}
+                    </span>
+                    {headquarters.address}
                   </span>
-                  {headquarters.address}
+                </a>
+              ) : (
+                <span className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-white">
+                      {headquarters.displayName}
+                    </span>
+                    {headquarters.address}
+                  </span>
                 </span>
-              </span>
-            )}
+              ))}
           </div>
         </div>
       </div>
