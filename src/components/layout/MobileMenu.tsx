@@ -3,12 +3,38 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronDown, ExternalLink, Radio, Phone, Mail } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { churchInfo } from "@/data/site";
 import Button from "@/components/ui/Button";
 import SocialLinks from "./SocialLinks";
+import { cn } from "@/lib/utils";
+
+/**
+ * Mirrors `value`, but delayed by one animation frame when it flips to true.
+ *
+ * That delay is what makes a CSS enter-transition possible: the element must
+ * first render in its "from" state so the browser has something to animate
+ * away from. The update is scheduled in a frame callback rather than the
+ * effect body, which React flags as a cascading render.
+ */
+function useDeferredFlag(value: boolean) {
+  const [flag, setFlag] = useState(false);
+
+  useEffect(() => {
+    if (!value) {
+      // Closing: the element is already mounted in its "to" state, so the exit
+      // transition can start immediately. Scheduled in a frame callback rather
+      // than the effect body to keep the update out of the render pass.
+      const raf = requestAnimationFrame(() => setFlag(false));
+      return () => cancelAnimationFrame(raf);
+    }
+    const raf = requestAnimationFrame(() => setFlag(true));
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+
+  return flag;
+}
 
 export default function MobileMenu({
   open,
@@ -18,6 +44,10 @@ export default function MobileMenu({
   onClose: () => void;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  // The panel stays in the tree once rendered, so the slide-out can animate;
+  // `inert` + `pointer-events-none` keep it harmless while off-screen.
+  const entered = useDeferredFlag(open);
 
   useEffect(() => {
     if (open) {
@@ -31,26 +61,27 @@ export default function MobileMenu({
   }, [open]);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-primary-dark/60 lg:hidden"
+    <>
+          <div
+            className={cn(
+              "fixed inset-0 z-60 bg-primary-dark/60 transition-opacity duration-300 ease-out-soft lg:hidden",
+              entered ? "opacity-100" : "pointer-events-none opacity-0"
+            )}
             onClick={onClose}
             aria-hidden
           />
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.25 }}
+          {/* `inert` (React 19) removes the off-screen panel from the tab order
+              and the a11y tree without unmounting it, so the slide-out can run. */}
+          <div
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col bg-primary text-white lg:hidden"
+            inert={!open}
+            className={cn(
+              "fixed inset-y-0 right-0 z-70 flex w-full max-w-sm flex-col bg-primary text-white shadow-xl",
+              "transition-transform duration-300 ease-out-soft lg:hidden",
+              entered ? "translate-x-0" : "translate-x-full"
+            )}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
               <span className="flex items-center gap-2.5">
@@ -175,9 +206,7 @@ export default function MobileMenu({
             </div>
             <SocialLinks links={churchInfo.social} />
           </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+          </div>
+    </>
   );
 }

@@ -58,7 +58,7 @@ export default async function SermonDetailPage({
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-primary">
-              <Image src={sermon.thumbnail} alt={`${sermon.title} thumbnail`} fill className="object-cover opacity-70" />
+              <Image src={sermon.thumbnail} alt={`${sermon.title} thumbnail`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover opacity-70" />
               {sermon.videoUrl ? (
                 <a
                   href={sermon.videoUrl}

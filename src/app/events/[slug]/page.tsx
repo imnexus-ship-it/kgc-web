@@ -54,7 +54,7 @@ export default async function EventDetailPage({
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
-              <Image src={event.image} alt={`${event.title} event image`} fill className="object-cover" />
+              <Image src={event.image} alt={`${event.title} event image`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
 
             <div className="mt-10">

@@ -17,6 +17,7 @@ export default function HeroSection() {
           src="/images/hero/hero-1.jpg"
           alt="Worship gathering at Kingdom Grace Chapel"
           fill
+          sizes="100vw"
           priority
           className="motion-safe:animate-[scale-in_2s_var(--ease-out-quart)_both] object-cover"
         />

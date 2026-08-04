@@ -144,7 +144,7 @@ export default function SermonLibraryClient() {
               <div key={b.url} className="flex flex-col rounded-2xl border border-grey-light bg-white overflow-hidden">
                 {b.thumbnail ? (
                   <div className="relative aspect-video w-full bg-primary">
-                    <Image src={b.thumbnail} alt={b.title ?? "External broadcast thumbnail"} fill className="object-cover" />
+                    <Image src={b.thumbnail} alt={b.title ?? "External broadcast thumbnail"} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                 ) : null}
                 <div className="p-6">
@@ -179,7 +179,7 @@ export default function SermonLibraryClient() {
           <div className="container-app">
             <div className="grid gap-10 overflow-hidden rounded-3xl border border-grey-light bg-white lg:grid-cols-2">
               <div className="relative aspect-video overflow-hidden bg-primary lg:aspect-auto">
-                <Image src={featured.thumbnail} alt={`${featured.title} thumbnail`} fill className="object-cover" />
+                <Image src={featured.thumbnail} alt={`${featured.title} thumbnail`} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
                 <Link
                   href={`/sermons/${featured.slug}`}
                   aria-label={`Play ${featured.title}`}

@@ -12,6 +12,7 @@ export default function LeaderCard({ leader }: { leader: Leader }) {
           src={leader.photo}
           alt={leader.imageAlt ?? `Portrait of ${leader.name}`}
           fill
+          sizes="128px"
           className="object-cover"
         />
       </div>

@@ -62,6 +62,7 @@ export default function HomeDashboardSection() {
                   src={latestSermon.thumbnail}
                   alt={`${latestSermon.title} sermon thumbnail`}
                   fill
+                  sizes="(min-width: 1024px) 600px, 100vw"
                   className="object-cover"
                 />
                 <span className="absolute inset-0 flex items-center justify-center bg-primary-dark/20">
@@ -111,6 +112,7 @@ export default function HomeDashboardSection() {
                   src={upcomingEvent.image}
                   alt={upcomingEvent.title}
                   fill
+                  sizes="(min-width: 1024px) 400px, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute left-3 top-3 rounded-lg bg-secondary px-2.5 py-1.5 text-center leading-none text-primary-dark">

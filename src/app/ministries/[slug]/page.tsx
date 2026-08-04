@@ -60,6 +60,7 @@ export default async function MinistryDetailPage({
                 src={ministry.image}
                 alt={`${ministry.name} ministry`}
                 fill
+                sizes="(min-width: 1024px) 800px, 100vw"
                 className="object-cover"
               />
             </div>
@@ -118,7 +119,7 @@ export default async function MinistryDetailPage({
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {ministry.gallery.map((img, i) => (
                       <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-primary">
-                        <Image src={img} alt={`${ministry.name} gallery image ${i + 1}`} fill className="object-cover" />
+                        <Image src={img} alt={`${ministry.name} gallery image ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}
                   </div>
