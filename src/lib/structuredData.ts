@@ -19,7 +19,6 @@ export function organizationSchema() {
     address: {
       "@type": "PostalAddress",
       streetAddress: churchInfo.headquarters.address,
-      postOfficeBoxNumber: churchInfo.contact.postalAddress,
       addressCountry: churchInfo.country,
     },
     sameAs: Array.from(

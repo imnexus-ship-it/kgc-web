@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, Inbox } from "lucide-react";
+import { MapPin, Phone, Mail, Navigation } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import SocialLinks from "@/components/layout/SocialLinks";
 import { churchInfo, instagramHandle } from "@/data/site";
+import { branches } from "@/data/branches";
 import { getMapEmbedUrl } from "@/lib/utils";
 import Reveal from "@/components/ui/Reveal";
 
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const headquarters = branches.find((b) => b.isHeadquarters);
+
   return (
     <>
       <PageHero
@@ -34,10 +37,22 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   {churchInfo.headquarters.address}
                 </p>
-                <p className="flex items-center gap-2">
-                  <Inbox className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                  {churchInfo.contact.postalAddress}
-                </p>
+                {headquarters?.googleMaps ? (
+                  <a
+                    href={headquarters.googleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-primary"
+                  >
+                    <Navigation className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    GPS: {churchInfo.contact.gpsCode}
+                  </a>
+                ) : (
+                  <p className="flex items-center gap-2">
+                    <Navigation className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    GPS: {churchInfo.contact.gpsCode}
+                  </p>
+                )}
                 <a
                   href={churchInfo.contact.phoneLink}
                   className="flex items-center gap-2 hover:text-primary"

@@ -69,7 +69,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${headquarters.displayName} location in Google Maps (opens in a new tab)`}
-                  className="group flex items-center gap-2 rounded-lg transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
+                  className="group flex items-center gap-2 rounded-lg transition-colors hover:text-secondary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
                 >
                   <MapPin
                     className="h-4 w-4 shrink-0 text-secondary transition-transform group-hover:scale-110"

@@ -71,7 +71,7 @@ export interface ChurchInfo {
     phoneLink: string;
     email: string;
     emailLink: string;
-    postalAddress: string;
+    gpsCode: string;
     /** WhatsApp number has not yet been verified as distinct from the main phone line. */
     whatsappPlaceholder: string;
   };
