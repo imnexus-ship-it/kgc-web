@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
@@ -24,7 +25,7 @@ export default function TermsPage() {
         description="[Placeholder — this page must be reviewed and completed with verified, legally accurate content before launch.]"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
       />
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app max-w-3xl space-y-10">
           {sections.map((s) => (
             <div key={s.title}>
@@ -36,7 +37,7 @@ export default function TermsPage() {
             Last updated: [Placeholder date]
           </p>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

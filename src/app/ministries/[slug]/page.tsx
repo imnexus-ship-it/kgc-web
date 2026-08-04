@@ -8,6 +8,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import JoinMinistryForm from "@/components/forms/JoinMinistryForm";
 import { ministries } from "@/data/ministries";
 import { getLeaderBySlug } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return ministries.map((m) => ({ slug: m.slug }));
@@ -51,7 +52,7 @@ export default async function MinistryDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
@@ -59,6 +60,7 @@ export default async function MinistryDetailPage({
                 src={ministry.image}
                 alt={`${ministry.name} ministry`}
                 fill
+                sizes="(min-width: 1024px) 800px, 100vw"
                 className="object-cover"
               />
             </div>
@@ -117,7 +119,7 @@ export default async function MinistryDetailPage({
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {ministry.gallery.map((img, i) => (
                       <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-primary">
-                        <Image src={img} alt={`${ministry.name} gallery image ${i + 1}`} fill className="object-cover" />
+                        <Image src={img} alt={`${ministry.name} gallery image ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -151,7 +153,7 @@ export default async function MinistryDetailPage({
             </div>
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

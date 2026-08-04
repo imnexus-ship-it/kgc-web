@@ -3,6 +3,7 @@ import { Compass, Users, Sparkles, HeartHandshake, Target, Gem } from "lucide-re
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Vision, Mission & Core Values",
@@ -30,7 +31,7 @@ export default function VisionPage() {
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app">
           <div className="mx-auto max-w-3xl rounded-2xl border border-grey-light bg-white p-8 text-center sm:p-10">
             <Compass className="mx-auto h-8 w-8 text-primary" aria-hidden />
@@ -104,7 +105,7 @@ export default function VisionPage() {
             </div>
           )}
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

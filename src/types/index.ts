@@ -49,6 +49,24 @@ export interface ChurchInfo {
   vision: string;
   /** Official verified four-point mission statement. */
   mission: MissionPoint[];
+  /**
+   * Homepage section for Greater Grace, the church's annual convention held
+   * each October. Only the month is verified — exact dates, times, venue and
+   * speakers must be confirmed with leadership before launch.
+   */
+  greaterGrace: {
+    eyebrow: string;
+    title: string;
+    /** When the convention runs, e.g. "Every October". Month-level only until
+     *  specific dates are verified. */
+    monthLabel: string;
+    /** Rendered as separate paragraphs, in order. */
+    paragraphs: string[];
+    /** Short pull-quote shown beneath the body copy. */
+    highlight: string;
+    image: string;
+    imageAlt: string;
+  };
   /** Path to the official church logo/crest under /public. */
   logo: string;
   country: string;

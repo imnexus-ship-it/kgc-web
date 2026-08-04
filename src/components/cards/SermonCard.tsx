@@ -6,13 +6,14 @@ import { formatDate } from "@/lib/utils";
 
 export default function SermonCard({ sermon }: { sermon: Sermon }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-grey-light bg-white transition-shadow hover:shadow-lg">
+    <article className="hover-lift group overflow-hidden rounded-2xl border border-grey-light bg-white shadow-sm hover:border-secondary/40">
       <Link href={`/sermons/${sermon.slug}`} className="block">
         <div className="relative aspect-video overflow-hidden bg-primary">
           <Image
             src={sermon.thumbnail}
             alt={`${sermon.title} sermon thumbnail`}
             fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-primary-dark/80 px-3 py-1 text-xs text-white">

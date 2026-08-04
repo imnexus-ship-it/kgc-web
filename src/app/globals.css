@@ -39,6 +39,186 @@
   --font-body: var(--font-inter);
 }
 
+/* ==========================================================================
+   Motion & elevation system
+   Two shared scales so animation and shadow stay consistent site-wide:
+   --ease-* / --duration-* for timing, --shadow-* for depth.
+   Prefer these tokens over ad-hoc values in components.
+   ========================================================================== */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Interaction feedback — must stay snappy or controls feel unresponsive. */
+  --duration-fast: 220ms;
+  --duration-base: 320ms;
+  /* Entrance / scroll-reveal — slower, so motion reads as deliberate. */
+  --duration-entrance: 800ms;
+  --duration-slow: 900ms;
+
+  /* Tinted with the brand navy rather than neutral black, so elevation
+     reads as part of the palette instead of a grey wash. */
+  --shadow-xs: 0 1px 2px 0 rgb(16 32 63 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(16 32 63 / 0.08), 0 1px 2px -1px rgb(16 32 63 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(16 32 63 / 0.1), 0 2px 6px -2px rgb(16 32 63 / 0.06);
+  --shadow-lg: 0 12px 28px -6px rgb(16 32 63 / 0.14), 0 4px 10px -4px rgb(16 32 63 / 0.08);
+  --shadow-xl: 0 24px 48px -12px rgb(16 32 63 / 0.2), 0 8px 20px -8px rgb(16 32 63 / 0.1);
+  --shadow-glow-secondary: 0 8px 24px -6px rgb(212 167 44 / 0.45);
+}
+
+@theme inline {
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-glow-secondary: var(--shadow-glow-secondary);
+
+  --ease-out-soft: var(--ease-out-soft);
+  --ease-out-quart: var(--ease-out-quart);
+
+  /* Entrance animations run on --duration-entrance, deliberately slower than
+     --duration-base (which is tuned for hover/press feedback, where anything
+     this long would feel laggy). */
+  --animate-fade-in: fade-in var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-fade-up: fade-up var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-fade-down: fade-down var(--duration-fast) var(--ease-out-soft) both;
+  --animate-scale-in: scale-in var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-slide-in-right: slide-in-right var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(1rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Scroll-reveal: elements start hidden and are unhidden by Reveal.tsx once
+   they intersect the viewport. The `.is-visible` class is what animates.
+   `no-js`/unsupported fallback: see the :not() rule below. */
+.reveal {
+  opacity: 0;
+  /* Travel scales with duration — a short slide over a long duration reads
+     as sluggish rather than smooth. */
+  transform: translate3d(0, 2.25rem, 0);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-soft),
+    transform var(--duration-slow) var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Once revealed, drop the compositor hint so long pages don't retain
+   dozens of promoted layers. */
+.reveal.is-settled {
+  will-change: auto;
+}
+
+/* Hover lift shared by cards. Kept as a utility class so every card
+   surface gets identical depth and timing. */
+.hover-lift {
+  transition:
+    transform var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Underline that grows from the left on hover — used for nav links. */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out-soft);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Reduced motion
+   Anything that moves must degrade to a plain, instant state here.
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -47,6 +227,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Never leave content stranded at opacity 0 when transitions are off. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hover-lift:hover {
+    transform: none;
   }
 }
 

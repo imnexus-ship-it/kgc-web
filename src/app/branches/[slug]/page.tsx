@@ -11,6 +11,7 @@ import { branches } from "@/data/branches";
 import { events } from "@/data/events";
 import { getLeaderBySlug, getBranchMapQuery, getMapEmbedUrl } from "@/lib/utils";
 import { branchSchema } from "@/lib/structuredData";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return branches.map((b) => ({ slug: b.slug }));
@@ -59,11 +60,11 @@ export default async function BranchDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
-              <Image src={branch.image} alt={`${branch.displayName} building`} fill className="object-cover" />
+              <Image src={branch.image} alt={`${branch.displayName} building`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
             <p className="mt-2 text-xs text-text-muted">
               Branch photo placeholder — replace once real photography is supplied.
@@ -155,7 +156,7 @@ export default async function BranchDetailPage({
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {branch.gallery.map((img, i) => (
                       <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-primary">
-                        <Image src={img} alt={`${branch.displayName} photo ${i + 1}`} fill className="object-cover" />
+                        <Image src={img} alt={`${branch.displayName} photo ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -221,7 +222,7 @@ export default async function BranchDetailPage({
             )}
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

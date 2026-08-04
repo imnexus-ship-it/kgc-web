@@ -6,6 +6,7 @@ import SocialLinks from "@/components/layout/SocialLinks";
 import { churchInfo, instagramHandle } from "@/data/site";
 import { branches } from "@/data/branches";
 import { getMapEmbedUrl } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -24,7 +25,7 @@ export default function ContactPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="space-y-6">
             <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
@@ -95,7 +96,7 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

@@ -8,6 +8,7 @@ import EventRegistrationForm from "@/components/forms/EventRegistrationForm";
 import { events } from "@/data/events";
 import { formatDate } from "@/lib/utils";
 import { eventSchema } from "@/lib/structuredData";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return events.map((e) => ({ slug: e.slug }));
@@ -49,11 +50,11 @@ export default async function EventDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
-              <Image src={event.image} alt={`${event.title} event image`} fill className="object-cover" />
+              <Image src={event.image} alt={`${event.title} event image`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
 
             <div className="mt-10">
@@ -110,7 +111,7 @@ export default async function EventDetailPage({
             </div>
           </aside>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

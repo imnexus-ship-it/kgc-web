@@ -34,6 +34,25 @@ export const churchInfo: ChurchInfo = {
       description: "Making the Grace of Jesus our solution.",
     },
   ],
+  greaterGrace: {
+    eyebrow: "Annual Convention",
+    title: "Greater Grace",
+    // Verified: Greater Grace is an annual gathering held in October.
+    monthLabel: "Every October",
+    paragraphs: [
+      "Greater Grace is our annual convention — the gathering the Kingdom Grace Chapel family looks forward to all year. Each October, believers travel in from our branches across Ghana to worship together, sit under the Word, and seek God for the season ahead.",
+      "Across the days of the convention we give ourselves to praise, sound biblical teaching and prayer that expects God to answer. It is a time set apart from the ordinary rhythm of the year — where testimonies are given, burdens are laid down, and people return home carrying something they did not arrive with.",
+      "Whether you have been part of this church for decades or you are visiting for the very first time, there is a place for you at Greater Grace. Come expectant. The God who has sustained this ministry for more than three decades is the same God who meets us in October.",
+    ],
+    highlight:
+      "Greater Grace returns this October. Dates and full programme will be announced soon.",
+    // TODO: Confirm with church leadership before launch — exact dates, daily
+    // times, venue, guest ministers, and dedicated convention artwork. Only
+    // `monthLabel` (October) has been verified, so no specific date is shown.
+    image: "/images/hero/hero-1.jpg",
+    imageAlt:
+      "Kingdom Grace Chapel congregation gathered in worship at the Greater Grace convention",
+  },
   logo: "/images/kingdom-grace-chapel-logo.png",
   country: "Ghana",
   generalOverseer: {

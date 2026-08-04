@@ -26,7 +26,7 @@ export default function WelcomeMessageSection() {
   return (
     <section className="bg-background-soft py-20 sm:py-28">
       <div className="container-app grid gap-12 lg:grid-cols-[280px_1fr_220px] lg:items-center">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl bg-primary shadow-xl">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl bg-primary shadow-xl sm:aspect-[3/4] lg:aspect-[2/3]">
           <Image
             src={generalOverseer.photo}
             alt={generalOverseer.imageAlt ?? `Portrait of ${generalOverseer.name}`}

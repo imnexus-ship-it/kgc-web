@@ -6,6 +6,7 @@ import ServiceCard from "@/components/cards/ServiceCard";
 import Button from "@/components/ui/Button";
 import SermonArchiveLinks from "@/components/cards/SermonArchiveLinks";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Watch Live",
@@ -22,7 +23,7 @@ export default function WatchLivePage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Watch Live" }]}
       />
 
-      <section className="py-16">
+      <Reveal as="section" className="py-16">
         <div className="container-app">
           <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-primary-dark text-white">
             <p className="flex items-center justify-center gap-2 px-6 text-center text-white/70">
@@ -35,20 +36,22 @@ export default function WatchLivePage() {
             <SermonArchiveLinks variant="secondary" />
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="bg-background-soft py-20">
+      <Reveal as="section" className="bg-background-soft py-20">
         <div className="container-app">
           <SectionHeading eyebrow="Don't Miss It" title="Service Schedule" />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {churchInfo.serviceTimes.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+            {churchInfo.serviceTimes.map((service, i) => (
+              <Reveal key={service.id} delay={Math.min(i * 110, 550)}>
+                <ServiceCard service={service} />
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="py-20">
+      <Reveal as="section" className="py-20">
         <div className="container-app">
           <SectionHeading eyebrow="Catch Up" title="Previous Broadcasts" />
           <p className="mt-4 max-w-xl text-text-muted">
@@ -57,9 +60,9 @@ export default function WatchLivePage() {
             recordings will also be added to this website soon.
           </p>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="pb-24">
+      <Reveal as="section" className="pb-24">
         <div className="container-app flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
           <h2 className="font-display text-2xl sm:text-3xl">
             Need Prayer While You Watch?
@@ -70,7 +73,7 @@ export default function WatchLivePage() {
           </p>
           <Button href="/prayer-request">Submit a Prayer Request</Button>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

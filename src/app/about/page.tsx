@@ -6,6 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import LeadershipToggle from "@/components/about/LeadershipToggle";
 import { churchInfo } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -27,7 +28,7 @@ export default function AboutPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "About" }]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <SectionHeading eyebrow="Our Church" title="A Family Rooted in Grace" />
@@ -109,7 +110,7 @@ export default function AboutPage() {
             </Button>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

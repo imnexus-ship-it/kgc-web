@@ -9,6 +9,7 @@ import SermonCard from "@/components/cards/SermonCard";
 import { sermons } from "@/data/sermons";
 import { formatDate } from "@/lib/utils";
 import { sermonSchema } from "@/lib/structuredData";
+import Reveal from "@/components/ui/Reveal";
 
 export function generateStaticParams() {
   return sermons.map((s) => ({ slug: s.slug }));
@@ -53,11 +54,11 @@ export default async function SermonDetailPage({
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-primary">
-              <Image src={sermon.thumbnail} alt={`${sermon.title} thumbnail`} fill className="object-cover opacity-70" />
+              <Image src={sermon.thumbnail} alt={`${sermon.title} thumbnail`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover opacity-70" />
               {sermon.videoUrl ? (
                 <a
                   href={sermon.videoUrl}
@@ -159,7 +160,7 @@ export default async function SermonDetailPage({
             &larr; Back to Sermon Library
           </Link>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }
