@@ -62,7 +62,7 @@ export const churchInfo: ChurchInfo = {
     phoneLink: "tel:+233244634135",
     email: "kingdomgracec@gmail.com",
     emailLink: "mailto:kingdomgracec@gmail.com",
-    postalAddress: "P.O. Box MP 2957",
+    gpsCode: "GJ 038-8360",
     // WhatsApp has not been verified as a distinct contact channel yet.
     whatsappPlaceholder: "+233 [Placeholder WhatsApp Number]",
   },
@@ -76,6 +76,16 @@ export const churchInfo: ChurchInfo = {
       platform: "instagram",
       url: "https://www.instagram.com/kingdomgracechapel/",
       label: "Kingdom Grace Chapel on Instagram (@kingdomgracechapel)",
+    },
+    {
+      platform: "tiktok",
+      url: "https://www.tiktok.com/@kgchq",
+      label: "Kingdom Grace Chapel on TikTok (@kgchq)",
+    },
+    {
+      platform: "youtube",
+      url: "https://www.youtube.com/@KGCHQ",
+      label: "Kingdom Grace Chapel on YouTube (@KGCHQ)",
     },
   ],
   serviceTimes: [

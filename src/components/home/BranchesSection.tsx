@@ -5,7 +5,7 @@ import { branches } from "@/data/branches";
 
 export default function BranchesSection() {
   return (
-    <section className="bg-primary-dark py-20 text-white sm:py-28">
+    <section className="bg-primary-light py-20 text-white sm:py-28">
       <div className="container-app grid gap-12 lg:grid-cols-[1fr_1fr_auto]">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light">

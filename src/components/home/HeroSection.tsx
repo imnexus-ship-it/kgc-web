@@ -62,17 +62,33 @@ export default function HeroSection() {
                 </span>
               </span>
             )}
-            {headquarters && (
-              <span className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-                <span>
-                  <span className="block font-semibold text-white">
-                    {headquarters.displayName}
+            {headquarters &&
+              (headquarters.googleMaps ? (
+                <a
+                  href={headquarters.googleMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 transition-colors hover:text-secondary-light"
+                >
+                  <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-white">
+                      {headquarters.displayName}
+                    </span>
+                    {headquarters.address}
                   </span>
-                  {headquarters.address}
+                </a>
+              ) : (
+                <span className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-white">
+                      {headquarters.displayName}
+                    </span>
+                    {headquarters.address}
+                  </span>
                 </span>
-              </span>
-            )}
+              ))}
           </div>
         </div>
       </div>

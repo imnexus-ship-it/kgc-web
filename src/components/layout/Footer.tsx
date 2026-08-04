@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Mail, Phone, Inbox } from "lucide-react";
+import { MapPin, Mail, Phone, Navigation } from "lucide-react";
 import { churchInfo } from "@/data/site";
+import { branches } from "@/data/branches";
 import {
   footerQuickLinks,
   footerSupportLinks,
@@ -10,6 +11,8 @@ import {
 import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
+  const headquarters = branches.find((b) => b.isHeadquarters);
+
   return (
     <footer className="bg-primary-dark text-white">
       <div className="h-1.5 bg-secondary" />
@@ -78,10 +81,22 @@ export default function Footer() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
               {churchInfo.headquarters.address}
             </p>
-            <p className="flex items-center gap-2">
-              <Inbox className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-              {churchInfo.contact.postalAddress}
-            </p>
+            {headquarters?.googleMaps ? (
+              <a
+                href={headquarters.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-white"
+              >
+                <Navigation className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                GPS: {churchInfo.contact.gpsCode}
+              </a>
+            ) : (
+              <p className="flex items-center gap-2">
+                <Navigation className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                GPS: {churchInfo.contact.gpsCode}
+              </p>
+            )}
             <a
               href={churchInfo.contact.phoneLink}
               className="flex items-center gap-2 hover:text-white"
