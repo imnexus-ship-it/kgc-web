@@ -3,6 +3,7 @@ import HeroSection from "@/components/home/HeroSection";
 import WelcomeMessageSection from "@/components/home/WelcomeMessageSection";
 import VisionMissionSection from "@/components/home/VisionMissionSection";
 import HomeDashboardSection from "@/components/home/HomeDashboardSection";
+import GreaterGraceSection from "@/components/home/GreaterGraceSection";
 import MinistriesSection from "@/components/home/MinistriesSection";
 import BranchesSection from "@/components/home/BranchesSection";
 import PrayerCTASection from "@/components/home/PrayerCTASection";
@@ -28,6 +29,9 @@ export default function Home() {
       </Reveal>
       <Reveal>
         <HomeDashboardSection />
+      </Reveal>
+      <Reveal>
+        <GreaterGraceSection />
       </Reveal>
       <Reveal>
         <MinistriesSection />
