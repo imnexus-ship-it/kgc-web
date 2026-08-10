@@ -84,6 +84,67 @@ Through his apostolic leadership, prophetic ministry and unwavering commitment t
       },
     ],
   },
+  /**
+   * ⚠️ PLACEHOLDER LEADERS — REPLACE BEFORE LAUNCH ⚠️
+   *
+   * The entries below are NOT real people. No names, roles, photos or
+   * biographies have been supplied for anyone other than the General Overseer
+   * above. They exist only so the leadership grid and detail layout can be
+   * reviewed with more than one card present.
+   *
+   * Each carries a generic role label instead of an invented personal name,
+   * and `isPlaceholderBio: true`, which the leadership page renders as a
+   * visible "Profile to be confirmed" notice.
+   *
+   * TO REPLACE: overwrite each entry with a verified leader — real name,
+   * position, photo and bio — and set `isPlaceholderBio: false`. Delete any
+   * entry that does not correspond to a real member of the team, or remove
+   * all of them to restore the "More of our team, coming soon" empty state.
+   */
+  {
+    slug: "placeholder-senior-pastor",
+    name: "[Placeholder] Senior Pastor",
+    position: "Senior Pastor",
+    photo: "/images/leadership/leader-1.svg",
+    imageAlt: "Placeholder portrait — awaiting a verified photograph",
+    shortBio:
+      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
+    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "placeholder-assistant-leader",
+    name: "[Placeholder] Assistant Leader",
+    position: "Assistant Leader",
+    photo: "/images/leadership/leader-2.svg",
+    imageAlt: "Placeholder portrait — awaiting a verified photograph",
+    shortBio:
+      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
+    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "placeholder-ministry-leader",
+    name: "[Placeholder] Ministry Leader",
+    position: "Ministry Leader",
+    photo: "/images/leadership/leader-3.svg",
+    imageAlt: "Placeholder portrait — awaiting a verified photograph",
+    shortBio:
+      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
+    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "placeholder-administrative-leader",
+    name: "[Placeholder] Administrative Leader",
+    position: "Administrative Leader",
+    photo: "/images/leadership/leader-4.svg",
+    imageAlt: "Placeholder portrait — awaiting a verified photograph",
+    shortBio:
+      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
+    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    isPlaceholderBio: true,
+  },
 ];
 
 /** The featured senior leader — used on the leadership page and homepage. */

@@ -12,11 +12,20 @@ export const metadata: Metadata = {
   description: `What to expect when you visit ${churchInfo.name} for the first time.`,
 };
 
+/**
+ * ⚠️ Answers marked "[Placeholder]" are UNVERIFIED — REPLACE BEFORE LAUNCH ⚠️
+ *
+ * These are reasonable defaults so the FAQ reads as complete for review, but
+ * arrival guidance, children's check-in and parking have NOT been confirmed
+ * with the church. Delete the markers once leadership verifies each answer.
+ */
 const faqs = [
-  { icon: Clock, title: "What time should I arrive?", answer: "We recommend arriving 15 minutes before service starts so you have time to settle in. [Placeholder — confirm exact arrival guidance.]" },
+  { icon: Clock, title: "What time should I arrive?", answer: "[Placeholder — confirm exact arrival guidance.] We recommend arriving about 15 minutes before the service starts, so you have time to park, find a seat and settle in before we begin." },
   { icon: Shirt, title: "What should I wear?", answer: "Come as you are — there is no dress code. Most people dress smart-casual." },
-  { icon: Users, title: "What about my children?", answer: "Our Children's Ministry welcomes kids during the service. [Placeholder — confirm age groups and check-in process.]" },
-  { icon: MapPin, title: "Where do I park?", answer: "[Placeholder — parking information will be added once confirmed.]" },
+  { icon: Users, title: "What about my children?", answer: "[Placeholder — confirm age groups and check-in process.] Our Children's Ministry welcomes children during the service, with teaching suited to each age group. A team member at the entrance can direct you to check-in on your first visit." },
+  { icon: MapPin, title: "Where do I park?", answer: "[Placeholder — parking information will be added once confirmed.] Parking is available at our headquarters. If you are visiting for the first time, arrive a few minutes early and stewards will help you find a space." },
+  { icon: Clock, title: "How long is the service?", answer: "[Placeholder — confirm typical service length.] Our main Sunday service runs from 8:00 AM to 11:30 AM, as listed in our service times." },
+  { icon: Users, title: "Will I be singled out as a visitor?", answer: "[Placeholder — confirm how visitors are welcomed.] No. You are welcome to attend, observe and leave without being put on the spot. If you would like someone to talk to, our welcome team is glad to help." },
 ];
 
 export default function NewHerePage() {

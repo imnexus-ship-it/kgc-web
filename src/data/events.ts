@@ -1,15 +1,13 @@
 import type { ChurchEvent } from "@/types";
+import { churchInfo } from "@/data/site";
 
 /**
- * EVENTS — currently empty.
+ * EVENTS — currently PLACEHOLDER data (see the warning below).
  *
- * No event has been verified yet, so this array intentionally contains no
- * records. Do not add placeholder or invented events here — the Events
- * page and homepage section automatically show a polished empty state
- * whenever this array is empty, and switch to the full listing the moment
- * real entries are added below.
+ * The Events page shows a polished empty state whenever this array is empty,
+ * so emptying it again is always a safe fallback.
  *
- * HOW TO ADD A VERIFIED EVENT LATER
+ * SHAPE OF A VERIFIED EVENT
  * -----------------------------------
  * Add a new object to the array following the `ChurchEvent` type, e.g.:
  *
@@ -28,7 +26,38 @@ import type { ChurchEvent } from "@/types";
  * Only add an event once its title, date, time, venue and description have
  * been verified. Do not invent any of these fields.
  */
-export const events: ChurchEvent[] = [];
+/**
+ * ⚠️ PLACEHOLDER CONTENT — REPLACE BEFORE LAUNCH ⚠️
+ *
+ * Greater Grace is a REAL annual convention held each October, but its exact
+ * dates, times and venue have NOT been confirmed. The `startDate` below is a
+ * PLACEHOLDER guess at an October window purely so the event renders; do not
+ * publish it as-is.
+ *
+ * The recurring services (Sunday, Monday, Tuesday, Friday) are already listed
+ * as verified `serviceTimes` in site.ts and are intentionally NOT duplicated
+ * here — this array is for dated events only.
+ *
+ * TO REPLACE: confirm Greater Grace's dates, daily times, venue and guest
+ * ministers with leadership, then remove the `[Placeholder]` markers. Delete
+ * any entry that is not a confirmed event.
+ */
+export const events: ChurchEvent[] = [
+  {
+    slug: "greater-grace-convention",
+    title: "Greater Grace Convention",
+    image: "/images/events/event-1.svg",
+    // [PLACEHOLDER DATES] Only the month (October) is verified.
+    startDate: "2026-10-14",
+    endDate: "2026-10-18",
+    time: "[Placeholder — confirm daily times]",
+    venue: churchInfo.headquarters.name,
+    description:
+      "[Placeholder description — dates and times are NOT yet confirmed.] Greater Grace is our annual convention, held each October. Believers travel in from our branches across Ghana to worship together, sit under the Word, and seek God for the season ahead.",
+    speaker: churchInfo.generalOverseer.name,
+    category: "Conference",
+  },
+];
 
 export const eventCategories = Array.from(
   new Set(events.map((e) => e.category))

@@ -20,6 +20,13 @@ export default function LeaderCard({ leader }: { leader: Leader }) {
         {leader.name}
       </h3>
       <p className="text-sm font-medium text-secondary">{leader.position}</p>
+      {/* Surfaces the `isPlaceholderBio` flag so an unverified profile is
+          obvious on the page, not just in the data file. */}
+      {leader.isPlaceholderBio && (
+        <p className="mt-2 inline-block rounded-full border border-dashed border-grey-light bg-background-soft px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-text-muted">
+          Profile to be confirmed
+        </p>
+      )}
       <p className="mt-3 text-sm leading-relaxed text-text-muted">
         {leader.shortBio ?? leader.bio}
       </p>

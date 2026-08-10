@@ -10,10 +10,25 @@ export const metadata: Metadata = {
   description: churchInfo.vision,
 };
 
-// Core values have not yet been supplied by church leadership — this
-// section stays clearly labelled as a placeholder until verified content
-// is available, per the site's content-integrity guidelines.
-const values: string[] = [];
+/**
+ * ⚠️ PLACEHOLDER — REPLACE BEFORE LAUNCH ⚠️
+ *
+ * Core values have NOT been supplied by church leadership. The six below are
+ * placeholder wording, drawn from themes already present in the church's
+ * verified vision and mission statements so the layout can be reviewed.
+ * Each is prefixed "[Placeholder]" so it cannot be mistaken for approved copy.
+ *
+ * TO REPLACE: overwrite with leadership's verified core values, or set this
+ * back to `[]` to restore the "being finalised" empty state.
+ */
+const values: string[] = [
+  "[Placeholder] Grace — the unearned favour of God as the foundation of all we teach and do.",
+  "[Placeholder] Scripture — sound biblical teaching as the authority for faith and practice.",
+  "[Placeholder] Prayer — dependence on God through persistent, expectant prayer.",
+  "[Placeholder] Transformation — lives genuinely changed by the ministry of Jesus Christ.",
+  "[Placeholder] Family — a welcoming community committed to fellowship and mutual care.",
+  "[Placeholder] Service — raising responsible citizens and transformational ambassadors.",
+];
 
 const missionIcons = [Users, Sparkles, HeartHandshake, Target];
 

@@ -18,10 +18,36 @@ const supported = [
   "Facilities and church development",
 ];
 
+/**
+ * ⚠️ PLACEHOLDER — REPLACE BEFORE LAUNCH ⚠️
+ *
+ * Deliberately NO account numbers, mobile money numbers or IBANs appear here.
+ * A placeholder payment detail is not a harmless placeholder: if a visitor
+ * copies it, real money goes to a real stranger's account. The descriptions
+ * below explain each method and direct people to the finance office instead.
+ *
+ * TO REPLACE: add the verified account details supplied by the finance office
+ * and delete the `[Placeholder]` markers.
+ */
 const methods = [
-  { icon: Smartphone, title: "Mobile Money", description: "[Placeholder — mobile money details will be published once verified.]" },
-  { icon: Landmark, title: "Bank Transfer", description: "[Placeholder — bank account details will be published once verified.]" },
-  { icon: Globe2, title: "International Giving", description: "[Placeholder — international giving instructions will be published once verified.]" },
+  {
+    icon: Smartphone,
+    title: "Mobile Money",
+    description:
+      "[Placeholder — the mobile money number will be published once verified by the finance office.] Mobile money is the most common way to give from within Ghana. Contact the finance office below for the current details.",
+  },
+  {
+    icon: Landmark,
+    title: "Bank Transfer",
+    description:
+      "[Placeholder — bank account details will be published once verified by the finance office.] Gifts can be made by direct transfer or a deposit at the branch. Contact the finance office below for the account details.",
+  },
+  {
+    icon: Globe2,
+    title: "International Giving",
+    description:
+      "[Placeholder — international transfer instructions will be published once verified.] If you are giving from outside Ghana, please contact the finance office below and we will send you the details you need.",
+  },
 ];
 
 export default function GivePage() {
@@ -80,8 +106,11 @@ export default function GivePage() {
               <p className="mt-2 text-sm text-text-muted">
                 All gifts to {churchInfo.name} are handled with transparency
                 and accountability by our finance office. [Placeholder —
-                further security and stewardship details will be added once
-                supplied.]
+                confirm stewardship and reporting practices with the finance
+                office.] Giving is recorded, applied to the purposes listed
+                above, and accounted for by the church leadership. If you have
+                any question about a gift you have made, please contact the
+                finance office and we will gladly answer it.
               </p>
             </div>
             <div className="rounded-2xl border border-grey-light bg-white p-6">
