@@ -2,8 +2,12 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { branches } from "@/data/branches";
+import { churchInfo } from "@/data/site";
+import { getMapEmbedUrl } from "@/lib/utils";
 
 export default function BranchesSection() {
+  const headquarters = branches.find((b) => b.isHeadquarters);
+
   return (
     <section className="bg-primary-light py-20 text-white sm:py-28">
       <div className="container-app grid gap-12 lg:grid-cols-[1fr_1fr_auto]">
@@ -41,15 +45,35 @@ export default function BranchesSection() {
           ))}
         </div>
 
-        <div className="relative mx-auto flex h-56 w-full max-w-[220px] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-white/5 lg:h-full">
-          <div className="relative flex flex-col items-center gap-2 text-center">
-            <MapPin className="h-6 w-6 text-secondary" aria-hidden />
-            <p className="text-xs text-white/70">
-              Branch map
-              <br />
-              coming soon
-            </p>
+        {/* Headquarters map. Uses the keyless `output=embed` endpoint via
+            getMapEmbedUrl, the same approach as the contact page. */}
+        <div className="mx-auto w-full max-w-sm lg:max-w-75">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-lg">
+            <iframe
+              title={`Map of ${churchInfo.headquarters.name} — ${churchInfo.headquarters.address}`}
+              src={getMapEmbedUrl(churchInfo.headquarters.address, 15)}
+              className="block h-56 w-full lg:h-72"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
+          {headquarters?.googleMaps ? (
+            <a
+              href={headquarters.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white/85 transition-colors hover:text-secondary-light"
+            >
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden />
+              Get directions to our headquarters
+            </a>
+          ) : (
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-white/70">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden />
+              {churchInfo.headquarters.address}
+            </p>
+          )}
         </div>
       </div>
     </section>
