@@ -28,7 +28,7 @@ export default function ContactPage() {
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
+            <div className="rounded-card border border-grey-light bg-background-soft p-6">
               <h3 className="font-display text-lg text-primary-dark">
                 Get in Touch
               </h3>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="rounded-2xl border border-grey-light bg-white p-6">
+            <div className="rounded-card border border-grey-light bg-white p-6">
               <h3 className="font-display text-lg text-primary-dark">
                 Follow Us
               </h3>
@@ -78,11 +78,11 @@ export default function ContactPage() {
                 Instagram: {instagramHandle}
               </p>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-grey-light">
+            <div className="overflow-hidden rounded-card border border-grey-light">
               <iframe
                 title={`Map of ${churchInfo.headquarters.address}`}
                 src={getMapEmbedUrl(churchInfo.headquarters.address, 15)}
-                className="aspect-square w-full"
+                className="aspect-square w-full rounded-card"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -91,7 +91,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-2">
-            <div className="rounded-2xl border border-grey-light bg-white p-6 sm:p-8">
+            <div className="rounded-card border border-grey-light bg-white p-6 sm:p-8">
               <ContactForm />
             </div>
           </div>

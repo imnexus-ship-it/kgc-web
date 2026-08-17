@@ -25,8 +25,12 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full bg-primary-dark transition-shadow duration-300",
-        scrolled && "shadow-md"
+        // Deep purple. A white bar cut a bright stripe across the top of the
+        // page, but matching the announcement bar's plum merged the two into
+        // one flat slab. This sits darker and shifted toward violet, so the
+        // header reads as its own tier while the gold and crest still pop.
+        "sticky top-0 z-50 w-full border-b border-secondary/25 bg-purple-deep transition-shadow duration-300",
+        scrolled && "shadow-lg"
       )}
     >
       <div className="container-app flex h-20 items-center justify-between">
@@ -45,7 +49,7 @@ export default function Header() {
             <span className="font-display text-sm text-white sm:text-lg">
               {churchInfo.name}
             </span>
-            <span className="hidden text-[11px] uppercase tracking-[0.15em] text-secondary-light md:inline">
+            <span className="hidden text-[10px] uppercase tracking-[0.28em] text-secondary-light md:inline">
               {churchInfo.slogan}
             </span>
           </span>
@@ -64,7 +68,7 @@ export default function Header() {
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-white/85 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                className="link-underline flex items-center gap-1 px-3.5 py-2 text-[13px] font-medium uppercase tracking-widest text-white/85 transition-colors duration-300 hover:text-white [--underline-inset:0.875rem]"
                 aria-expanded={item.children ? openDropdown === item.label : undefined}
                 aria-haspopup={item.children ? "true" : undefined}
               >
@@ -80,7 +84,7 @@ export default function Header() {
                 )}
               </Link>
               {item.children && openDropdown === item.label && (
-                <div className="animate-fade-down absolute left-0 top-full w-64 rounded-xl border border-grey-light bg-white p-2 shadow-xl">
+                <div className="animate-fade-down absolute left-0 top-full w-64 rounded-card border border-grey-light border-t-2 border-t-secondary bg-white p-2 shadow-lg">
                   {item.children.map((child) =>
                     child.external ? (
                       <a
@@ -88,7 +92,7 @@ export default function Header() {
                         href={child.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 rounded-lg px-4 py-2.5 text-sm text-text-dark hover:bg-background-soft hover:text-primary"
+                        className="flex items-center justify-between gap-2 rounded-control px-4 py-2.5 text-sm text-text-dark hover:bg-background-soft hover:text-primary"
                       >
                         {child.label}
                         <ExternalLink className="h-3.5 w-3.5 text-text-muted" aria-hidden />
@@ -97,7 +101,7 @@ export default function Header() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block rounded-lg px-4 py-2.5 text-sm text-text-dark hover:bg-background-soft hover:text-primary"
+                        className="block rounded-control px-4 py-2.5 text-sm text-text-dark hover:bg-background-soft hover:text-primary"
                       >
                         {child.label}
                       </Link>
@@ -114,7 +118,9 @@ export default function Header() {
             href="/watch-live"
             size="sm"
             variant="accent"
-            className="hidden lg:inline-flex"
+            // `!hidden` is required: Button's base sets `inline-flex`, which
+            // would otherwise win over a same-specificity `hidden` utility.
+            className="!hidden lg:!inline-flex"
             icon={<Radio className="h-4 w-4" aria-hidden />}
           >
             Watch Live
@@ -122,14 +128,15 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white lg:hidden"
+            // white/40, not /30: against the deep purple a 30% border falls
+            // just under the 3:1 minimum for UI component boundaries.
+            className="flex h-11 w-11 items-center justify-center rounded-control border border-white/40 text-white lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" aria-hidden />
           </button>
         </div>
       </div>
-      <div className="h-px bg-secondary/50" />
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>

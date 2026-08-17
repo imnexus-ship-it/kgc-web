@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Dancing_Script } from "next/font/google";
+import { Poppins, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -10,17 +10,12 @@ import CookieNotice from "@/components/layout/CookieNotice";
 import { churchInfo } from "@/data/site";
 import { organizationSchema } from "@/lib/structuredData";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plusjakarta",
+// Poppins carries both display and body roles — see globals.css, where
+// --font-display and --font-body both point at this one family.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -79,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${poppins.variable} ${dancingScript.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <script

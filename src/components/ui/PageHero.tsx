@@ -14,34 +14,32 @@ export default function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-primary-dark py-20 text-white shadow-lg sm:py-24">
-      {/* Ambient gradient wash — adds depth behind the text without
-          needing an image on every page. */}
+    <section className="relative overflow-hidden surface-deep py-16 text-white sm:py-20">
+      {/* Soft gold bloom in the upper right — gives each page header a
+          graphic identity without needing a photograph on every route. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/10 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-secondary/15 blur-3xl"
       />
       <div className="container-app relative">
         <div className="animate-fade-in [&_a]:text-white/60 [&_a:hover]:text-white [&_span]:text-white">
           <Breadcrumb items={breadcrumb} />
         </div>
-        {eyebrow && (
-          <p className="animate-fade-up mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light [animation-delay:120ms]">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="animate-fade-up mt-3 max-w-2xl font-display text-4xl leading-tight [animation-delay:260ms] sm:text-5xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="animate-fade-up mt-4 max-w-xl text-base text-white/80 [animation-delay:400ms] sm:text-lg">
-            {description}
-          </p>
-        )}
+        <div className="mt-8 max-w-2xl border-l-2 border-secondary pl-6">
+          {eyebrow && (
+            <p className="animate-fade-up text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary [animation-delay:120ms]">
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="animate-fade-up mt-3 font-display text-4xl leading-[1.1] [animation-delay:260ms] sm:text-5xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="animate-fade-up mt-4 max-w-xl text-base text-white/75 [animation-delay:400ms] sm:text-lg">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

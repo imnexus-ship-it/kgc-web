@@ -141,9 +141,9 @@ export default function SermonLibraryClient() {
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {externalBroadcasts.map((b) => (
-              <div key={b.url} className="flex flex-col rounded-2xl border border-grey-light bg-white overflow-hidden">
+              <div key={b.url} className="flex flex-col rounded-card border border-grey-light bg-white overflow-hidden">
                 {b.thumbnail ? (
-                  <div className="relative aspect-video w-full bg-primary">
+                  <div className="card-media relative aspect-video w-full bg-primary">
                     <Image src={b.thumbnail} alt={b.title ?? "External broadcast thumbnail"} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                 ) : null}
@@ -161,7 +161,7 @@ export default function SermonLibraryClient() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={b.title ? `Watch ${b.title} on YouTube` : `Watch external broadcast on YouTube`}
-                      className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+                      className="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
                     >
                       Watch on YouTube
                     </a>
@@ -177,7 +177,7 @@ export default function SermonLibraryClient() {
       {hasSermons && featured && (
         <section className="pb-16">
           <div className="container-app">
-            <div className="grid gap-10 overflow-hidden rounded-3xl border border-grey-light bg-white lg:grid-cols-2">
+            <div className="grid gap-10 overflow-hidden rounded-card border border-grey-light bg-white lg:grid-cols-2">
               <div className="relative aspect-video overflow-hidden bg-primary lg:aspect-auto">
                 <Image src={featured.thumbnail} alt={`${featured.title} thumbnail`} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
                 <Link
@@ -289,7 +289,7 @@ export default function SermonLibraryClient() {
 
       {/* Prayer request CTA */}
       <section className="py-16 sm:py-20">
-        <div className="container-app flex flex-col items-center gap-4 rounded-3xl border border-grey-light bg-background-soft px-6 py-14 text-center sm:px-16">
+        <div className="container-app flex flex-col items-center gap-4 rounded-card border border-grey-light bg-background-soft px-6 py-14 text-center sm:px-16">
           <h2 className="font-display text-2xl text-primary-dark sm:text-3xl">
             Need Prayer?
           </h2>

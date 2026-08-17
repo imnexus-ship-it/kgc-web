@@ -102,7 +102,7 @@ export default function MobileMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10"
+                className="flex h-10 w-10 items-center justify-center rounded-control hover:bg-white/10"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -125,7 +125,7 @@ export default function MobileMenu({
                             )
                           }
                           aria-expanded={expanded === item.label}
-                          className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-base font-medium hover:bg-white/5"
+                          className="flex w-full items-center justify-between rounded-control px-3 py-3 text-left text-base font-medium hover:bg-white/5"
                         >
                           {item.label}
                           <ChevronDown
@@ -144,7 +144,7 @@ export default function MobileMenu({
                                     href={child.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-white/80 hover:bg-white/5 hover:text-white"
+                                    className="flex items-center justify-between gap-2 rounded-control px-3 py-2.5 text-sm text-white/80 hover:bg-white/5 hover:text-white"
                                   >
                                     {child.label}
                                     <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -155,7 +155,7 @@ export default function MobileMenu({
                                   <Link
                                     href={child.href}
                                     onClick={onClose}
-                                    className="block rounded-lg px-3 py-2.5 text-sm text-white/80 hover:bg-white/5 hover:text-white"
+                                    className="block rounded-control px-3 py-2.5 text-sm text-white/80 hover:bg-white/5 hover:text-white"
                                   >
                                     {child.label}
                                   </Link>
@@ -169,7 +169,7 @@ export default function MobileMenu({
                       <Link
                         href={item.href}
                         onClick={onClose}
-                        className="block rounded-lg px-3 py-3 text-base font-medium hover:bg-white/5"
+                        className="block rounded-control px-3 py-3 text-base font-medium hover:bg-white/5"
                       >
                         {item.label}
                       </Link>

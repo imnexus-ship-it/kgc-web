@@ -9,13 +9,13 @@ export default function BranchesSection() {
   const headquarters = branches.find((b) => b.isHeadquarters);
 
   return (
-    <section className="bg-primary-light py-20 text-white sm:py-28">
+    <section className="surface-deep py-20 text-white sm:py-28">
       <div className="container-app grid gap-12 lg:grid-cols-[1fr_1fr_auto]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light">
+          <p className="eyebrow-rule text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Our Branches
           </p>
-          <h2 className="mt-3 font-display text-2xl uppercase leading-tight sm:text-3xl">
+          <h2 className="mt-4 font-display text-3xl leading-[1.15] sm:text-4xl">
             We Are Closer Than You Think
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
@@ -48,11 +48,11 @@ export default function BranchesSection() {
         {/* Headquarters map. Uses the keyless `output=embed` endpoint via
             getMapEmbedUrl, the same approach as the contact page. */}
         <div className="mx-auto w-full max-w-sm lg:max-w-75">
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-lg">
+          <div className="overflow-hidden rounded-card border border-white/15 bg-white/5">
             <iframe
               title={`Map of ${churchInfo.headquarters.name} — ${churchInfo.headquarters.address}`}
               src={getMapEmbedUrl(churchInfo.headquarters.address, 15)}
-              className="block h-56 w-full lg:h-72"
+              className="block h-56 w-full rounded-card lg:h-72"
               style={{ border: 0 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

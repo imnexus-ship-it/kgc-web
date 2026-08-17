@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-/** Mirrors --duration-slow in globals.css, plus headroom. Keep in sync. */
-const REVEAL_DURATION_MS = 1000;
+/** Mirrors --duration-slow (640ms) in globals.css, plus headroom for the
+ *  stagger delay. Keep in sync. */
+const REVEAL_DURATION_MS = 750;
 
 function subscribeToReducedMotion(onChange: () => void) {
   const mq = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -80,9 +81,20 @@ export default function Reveal({
           setVisible(false);
         }
       },
-      // Trigger slightly before the element is fully on screen so the
-      // motion finishes as the user arrives at it.
-      { threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
+      // `threshold: 0` rather than a fraction: a section taller than the
+      // viewport can never expose a fixed fraction of itself, so a
+      // fractional threshold would leave it permanently hidden on short
+      // screens.
+      //
+      // The trigger line is set by the bottom margin alone. It sits well
+      // inside the viewport (not at its edge) because firing as soon as an
+      // element's top crosses the fold means the animation finishes while
+      // the section is still below the fold — the motion plays, but nobody
+      // sees it. Holding the trigger back to ~25% up from the bottom means
+      // the reveal runs while the section is genuinely being looked at.
+      // Kept at -18% rather than deeper: past roughly a quarter, short
+      // viewports have to scroll uncomfortably far before anything appears.
+      { threshold: 0, rootMargin: "0px 0px -18% 0px" }
     );
 
     observer.observe(node);

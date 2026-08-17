@@ -33,9 +33,10 @@ export default function Home() {
       <Reveal>
         <GreaterGraceSection />
       </Reveal>
-      <Reveal>
-        <MinistriesSection />
-      </Reveal>
+      {/* Not wrapped in <Reveal>: this section staggers its own cards, and a
+          parent reveal would hold them all at opacity 0 until it fired,
+          collapsing the stagger back into a single block fade. */}
+      <MinistriesSection />
       <Reveal>
         <BranchesSection />
       </Reveal>

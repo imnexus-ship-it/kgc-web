@@ -6,7 +6,7 @@ export default function LeaderCard({ leader }: { leader: Leader }) {
   const facebook = leader.social?.find((s) => s.platform === "facebook");
 
   return (
-    <article className="hover-lift rounded-2xl border border-grey-light bg-white p-5 text-center shadow-sm hover:border-secondary/40">
+    <article className="hover-lift rounded-card border border-grey-light bg-white p-6 text-center shadow-sm hover:border-secondary/70">
       <div className="relative mx-auto aspect-square w-32 overflow-hidden rounded-full bg-primary">
         <Image
           src={leader.photo}

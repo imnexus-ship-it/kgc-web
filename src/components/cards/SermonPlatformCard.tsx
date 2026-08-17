@@ -24,7 +24,7 @@ export default function SermonPlatformCard({
   ariaLabel,
 }: SermonPlatformCardProps) {
   return (
-    <div className="hover-lift flex flex-col rounded-2xl border border-grey-light bg-white p-6 shadow-sm hover:border-secondary/40 sm:p-8">
+    <div className="hover-lift flex flex-col rounded-card border border-grey-light bg-white p-6 shadow-sm hover:border-secondary/70 sm:p-8">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         {icon}
       </span>
@@ -37,7 +37,7 @@ export default function SermonPlatformCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
-        className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+        className="mt-6 inline-flex w-fit items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
       >
         {buttonLabel} <ExternalLink className="h-4 w-4" aria-hidden />
       </a>

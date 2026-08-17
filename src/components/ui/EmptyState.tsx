@@ -15,7 +15,7 @@ export default function EmptyState({
   action,
 }: EmptyStateProps) {
   return (
-    <div className="animate-fade-in flex flex-col items-center justify-center rounded-2xl border border-grey-light bg-background-soft px-6 py-16 text-center shadow-xs">
+    <div className="animate-fade-in flex flex-col items-center justify-center rounded-card border border-grey-light bg-background-soft px-6 py-16 text-center shadow-xs">
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/5 text-primary">
         {icon ?? <SearchX className="h-6 w-6" aria-hidden />}
       </div>

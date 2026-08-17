@@ -5,8 +5,8 @@ import type { Ministry } from "@/types";
 
 export default function MinistryCard({ ministry }: { ministry: Ministry }) {
   return (
-    <article className="hover-lift group overflow-hidden rounded-2xl border border-grey-light bg-white shadow-sm hover:border-secondary/40">
-      <div className="relative aspect-[4/3] overflow-hidden bg-primary">
+    <article className="hover-lift group overflow-hidden rounded-card border border-grey-light bg-white shadow-sm hover:border-secondary/70">
+      <div className="card-media relative aspect-[4/3] bg-primary">
         <Image
           src={ministry.image}
           alt={`${ministry.name} ministry image`}
@@ -15,7 +15,7 @@ export default function MinistryCard({ ministry }: { ministry: Ministry }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
-      <div className="p-5">
+      <div className="p-6">
         <h3 className="font-display text-lg text-primary-dark">
           {ministry.name}
         </h3>

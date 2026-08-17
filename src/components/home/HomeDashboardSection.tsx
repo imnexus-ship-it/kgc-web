@@ -18,20 +18,30 @@ export default function HomeDashboardSection() {
   const serviceTimes = sortServiceTimes(churchInfo.serviceTimes);
 
   return (
-    <section className="bg-background-soft py-20 sm:py-28">
-      <div className="container-app grid gap-12 lg:grid-cols-3">
+    <section className="surface-soft py-20 sm:py-28">
+      <div className="container-app">
+        <div className="max-w-xl">
+          <p className="eyebrow-rule text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
+            This Week at Kingdom Grace
+          </p>
+          <h2 className="mt-4 font-display text-3xl leading-[1.15] text-primary-dark sm:text-4xl">
+            Join Us in Worship
+          </h2>
+        </div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-3">
         {/* Service Times */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-text-muted">
             Service Times (Weija HQ)
           </p>
           <div className="mt-6 space-y-3">
             {serviceTimes.map((service) => (
               <div
                 key={service.id}
-                className="flex items-center gap-3 rounded-xl border border-grey-light bg-white p-3"
+                className="flex items-center gap-3 rounded-control border border-grey-light bg-white p-3 transition-colors hover:border-secondary"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-[10px] font-bold uppercase tracking-wide text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-primary text-[10px] font-bold uppercase tracking-wide text-white">
                   {service.day.slice(0, 3)}
                 </span>
                 <div className="min-w-0">
@@ -45,18 +55,18 @@ export default function HomeDashboardSection() {
               </div>
             ))}
           </div>
-          <Button href="/branches" variant="accent" size="sm" className="mt-6">
+          <Button href="/branches" variant="secondary" size="sm" className="mt-6">
             View All Branches <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Button>
         </div>
 
         {/* Latest Sermon */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-text-muted">
             Latest Sermon
           </p>
           {latestSermon ? (
-            <div className="mt-6 overflow-hidden rounded-2xl border border-grey-light bg-white">
+            <div className="mt-6 overflow-hidden rounded-card border border-grey-light bg-white">
               <Link href={`/sermons/${latestSermon.slug}`} className="relative block aspect-video overflow-hidden bg-primary">
                 <Image
                   src={latestSermon.thumbnail}
@@ -81,7 +91,7 @@ export default function HomeDashboardSection() {
                 </p>
                 <Button
                   href={`/sermons/${latestSermon.slug}`}
-                  variant="accent"
+                  variant="secondary"
                   size="sm"
                   className="mt-4"
                 >
@@ -90,7 +100,7 @@ export default function HomeDashboardSection() {
               </div>
             </div>
           ) : (
-            <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-dashed border-grey-light bg-white p-6">
+            <div className="mt-6 flex flex-col items-start gap-4 rounded-card border border-dashed border-grey-light bg-white p-6">
               <p className="text-sm text-text-muted">
                 No sermons published on the site yet — catch up on our
                 official archives.
@@ -102,11 +112,11 @@ export default function HomeDashboardSection() {
 
         {/* Upcoming Event */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-text-muted">
             Upcoming Event
           </p>
           {upcomingEvent ? (
-            <div className="mt-6 overflow-hidden rounded-2xl border border-grey-light bg-white">
+            <div className="mt-6 overflow-hidden rounded-card border border-grey-light bg-white">
               <div className="relative aspect-video overflow-hidden bg-primary">
                 <Image
                   src={upcomingEvent.image}
@@ -115,7 +125,7 @@ export default function HomeDashboardSection() {
                   sizes="(min-width: 1024px) 400px, 100vw"
                   className="object-cover"
                 />
-                <div className="absolute left-3 top-3 rounded-lg bg-secondary px-2.5 py-1.5 text-center leading-none text-primary-dark">
+                <div className="absolute left-3 top-3 rounded-control bg-secondary px-2.5 py-1.5 text-center leading-none text-primary-dark">
                   <p className="text-sm font-bold">
                     {new Date(upcomingEvent.startDate).getDate()}
                   </p>
@@ -139,13 +149,13 @@ export default function HomeDashboardSection() {
                     {upcomingEvent.venue}
                   </p>
                 </div>
-                <Button href="/events" variant="accent" size="sm" className="mt-4">
+                <Button href="/events" variant="secondary" size="sm" className="mt-4">
                   View All Events <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </Button>
               </div>
             </div>
           ) : (
-            <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-dashed border-grey-light bg-white p-6">
+            <div className="mt-6 flex flex-col items-start gap-4 rounded-card border border-dashed border-grey-light bg-white p-6">
               <p className="text-sm text-text-muted">
                 No events published yet. Check back soon for upcoming
                 programmes and gatherings.
@@ -155,6 +165,7 @@ export default function HomeDashboardSection() {
               </Button>
             </div>
           )}
+        </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,19 @@
 import type { ChurchInfo } from "@/types";
 
 /**
+ * Year Kingdom Grace Chapel was founded, used to derive
+ * `yearsSinceFounding` so the figure cannot go stale.
+ *
+ * ⚠️ Derived from the verified statement that the church was established
+ * "more than 34 years ago" (see the Founder's biography in
+ * `data/leadership.ts`), which places the founding at 1991. The exact year
+ * has NOT itself been confirmed by church leadership — confirm it before
+ * launch, since it now drives the "years of faithfulness" figure shown in
+ * the homepage hero.
+ */
+const FOUNDING_YEAR = 1991;
+
+/**
  * SINGLE SOURCE OF TRUTH for church-wide details.
  * Edit this file to update information across the entire site.
  *
@@ -40,15 +53,22 @@ export const churchInfo: ChurchInfo = {
     // Verified: Greater Grace is an annual gathering held in October.
     monthLabel: "Every October",
     paragraphs: [
-      "Greater Grace is our annual convention — the gathering the Kingdom Grace Chapel family looks forward to all year. Each October, believers travel in from our branches across Ghana to worship together, sit under the Word, and seek God for the season ahead.",
-      "Across the days of the convention we give ourselves to praise, sound biblical teaching and prayer that expects God to answer. It is a time set apart from the ordinary rhythm of the year — where testimonies are given, burdens are laid down, and people return home carrying something they did not arrive with.",
-      "Whether you have been part of this church for decades or you are visiting for the very first time, there is a place for you at Greater Grace. Come expectant. The God who has sustained this ministry for more than three decades is the same God who meets us in October.",
+      // Note on scope: "from our branches" rather than "from our branches
+      // across Ghana" — the verified directory covers Greater Accra and
+      // Kasoa, so a nationwide claim overstated the church's footprint.
+      "Greater Grace is our annual convention, and the gathering our church family looks forward to all year. Each October, believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead.",
+      "Throughout the convention we give ourselves to praise, to sound biblical teaching, and to prayer offered in expectation that God will answer. It is a time set apart from the ordinary rhythm of the year: testimonies are shared, burdens are laid down, and people return home changed.",
+      "Whether you have belonged to this church for decades or are visiting for the very first time, there is a place for you at Greater Grace. Come expecting God to move. The God who has sustained this ministry for more than three decades is the same God who meets us each October.",
     ],
     highlight:
-      "Greater Grace returns this October. Dates and full programme will be announced soon.",
+      "Greater Grace returns this October. Dates, venue and the full programme will be announced soon.",
     // TODO: Confirm with church leadership before launch — exact dates, daily
     // times, venue, guest ministers, and dedicated convention artwork. Only
     // `monthLabel` (October) has been verified, so no specific date is shown.
+    //
+    // The venue is deliberately NOT stated in the homepage section: it is
+    // listed as unconfirmed in `data/events.ts`, so printing the
+    // headquarters address there would have presented a guess as fact.
     image: "/images/hero/hero-1.jpg",
     imageAlt:
       "Kingdom Grace Chapel congregation gathered in worship at the Greater Grace convention",
@@ -74,8 +94,21 @@ export const churchInfo: ChurchInfo = {
     address: "Weija Waterworks Intake, Accra, Ghana",
     isPlaceholderAddress: false,
   },
-  branchCountApprox: 10,
-  yearsSinceFounding: 34,
+  /**
+   * Must match the number of entries in the verified directory in
+   * `data/branches.ts` (currently 7). It was previously hardcoded to 10,
+   * which overstated the roster the site can actually show.
+   *
+   * Not imported from `branches.ts` on purpose: that module already imports
+   * `churchInfo` from here, so referencing it would create a circular
+   * import. Update this by hand when a branch is added there.
+   */
+  branchCountApprox: 7,
+  /**
+   * Derived from the founding year rather than hardcoded — the previous
+   * fixed `34` silently became wrong every January.
+   */
+  yearsSinceFounding: new Date().getFullYear() - FOUNDING_YEAR,
   contact: {
     phone: "+233 24 463 4135",
     phoneLink: "tel:+233244634135",

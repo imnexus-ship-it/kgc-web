@@ -11,7 +11,7 @@ export default function HeroSection() {
   const headquarters = branches.find((b) => b.isHeadquarters);
 
   return (
-    <section className="relative overflow-hidden bg-primary-dark pb-24 pt-16 text-white sm:pb-32 sm:pt-20">
+    <section className="relative overflow-hidden bg-primary-dark pb-16 pt-24 text-white sm:pb-20 sm:pt-32">
       <div className="absolute inset-0">
         <Image
           src="/images/hero/hero-1.jpg"
@@ -21,18 +21,22 @@ export default function HeroSection() {
           priority
           className="motion-safe:animate-[scale-in_2s_var(--ease-out-quart)_both] object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary-dark/85 to-primary-dark/30" />
+        {/* Two-part scrim. A left-to-right wash keeps the copy legible while
+            letting the right of the frame stay bright, and a lighter vertical
+            pass anchors the text without flattening the whole photograph. */}
+        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary-dark/75 to-primary-dark/15" />
+        <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/40" />
       </div>
 
       <div className="container-app relative z-10">
-        <div className="max-w-xl">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-secondary-light">
+        <div className="max-w-2xl">
+          <p className="eyebrow-rule animate-fade-up text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Welcome to {churchInfo.name}
           </p>
-          <h1 className="animate-fade-up mt-4 font-display text-3xl uppercase leading-tight [animation-delay:150ms] sm:text-4xl lg:text-5xl">
+          <h1 className="animate-fade-up mt-6 max-w-xl font-display text-4xl leading-[1.08] [animation-delay:150ms] sm:text-5xl lg:text-6xl">
             {churchInfo.tagline}
           </h1>
-          <p className="animate-fade-up mt-5 max-w-md text-sm leading-relaxed text-white/80 [animation-delay:300ms] sm:text-base">
+          <p className="animate-fade-up mt-6 max-w-md border-l-2 border-secondary/70 pl-5 text-sm leading-relaxed text-white/80 [animation-delay:300ms] sm:text-base">
             A Christ-centred family where lives are transformed, faith is
             strengthened and people are equipped to fulfil their God-given
             purpose.
@@ -51,7 +55,17 @@ export default function HeroSection() {
             </Button>
           </div>
 
-          <div className="animate-fade-up mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/80 [animation-delay:600ms]">
+          <div className="animate-fade-up mt-12 flex flex-wrap items-start gap-x-10 gap-y-5 border-t border-white/20 pt-7 text-sm text-white/80 [animation-delay:600ms]">
+            {/* The years-of-faithfulness figure now reads as the first item
+                in this strip rather than as a separate floating card. */}
+            <span className="flex items-baseline gap-2.5 border-r border-white/15 pr-10">
+              <span className="font-display text-3xl leading-none text-secondary">
+                {churchInfo.yearsSinceFounding}+
+              </span>
+              <span className="max-w-28 text-[10px] uppercase leading-snug tracking-[0.18em] text-white/70">
+                Years of God&apos;s Faithfulness
+              </span>
+            </span>
             {sundayService && (
               <span className="flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
@@ -70,7 +84,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${headquarters.displayName} location in Google Maps (opens in a new tab)`}
-                  className="group flex items-center gap-2 rounded-lg transition-colors hover:text-secondary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
+                  className="group flex items-center gap-2 rounded-control transition-colors hover:text-secondary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
                 >
                   <MapPin
                     className="h-4 w-4 shrink-0 text-secondary transition-transform group-hover:scale-110"
@@ -98,16 +112,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="container-app relative z-10 mt-10 flex justify-end sm:absolute sm:inset-x-0 sm:bottom-10 sm:mt-0">
-        <div className="animate-scale-in rounded-2xl border border-secondary/60 bg-primary-dark/80 px-6 py-4 text-center shadow-xl backdrop-blur-sm [animation-delay:750ms]">
-          <p className="font-display text-3xl text-secondary">
-            {churchInfo.yearsSinceFounding}+
-          </p>
-          <p className="mt-1 max-w-[8rem] text-[10px] uppercase leading-snug tracking-[0.15em] text-white/80">
-            Years of God&apos;s Faithfulness
-          </p>
-        </div>
-      </div>
     </section>
   );
 }

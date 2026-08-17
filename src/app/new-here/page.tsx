@@ -52,7 +52,7 @@ export default function NewHerePage() {
           <SectionHeading eyebrow="Good to Know" title="Frequently Asked Questions" />
           <div className="mt-10 space-y-6">
             {faqs.map(({ icon: Icon, title, answer }) => (
-              <div key={title} className="flex gap-4 rounded-2xl border border-grey-light bg-white p-6">
+              <div key={title} className="flex gap-4 rounded-card border border-grey-light bg-white p-6">
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                 <div>
                   <h3 className="font-display text-lg text-primary-dark">{title}</h3>
@@ -65,7 +65,7 @@ export default function NewHerePage() {
       </Reveal>
 
       <Reveal as="section" className="py-20">
-        <div className="container-app flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
+        <div className="container-app flex flex-col items-center gap-4 rounded-card bg-primary px-6 py-14 text-center text-white sm:px-16">
           <HelpCircle className="h-8 w-8 text-secondary" aria-hidden />
           <h2 className="font-display text-2xl sm:text-3xl">
             Have More Questions?

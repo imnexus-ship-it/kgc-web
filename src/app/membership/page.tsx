@@ -46,7 +46,7 @@ export default function MembershipPage() {
             </ul>
           </div>
           <div className="lg:col-span-2">
-            <div className="rounded-2xl border border-grey-light bg-white p-6 sm:p-8">
+            <div className="rounded-card border border-grey-light bg-white p-6 sm:p-8">
               <NewMemberForm />
             </div>
           </div>

@@ -35,7 +35,7 @@ export default function EventsListingClient() {
       {featured && (
         <section className="py-16">
           <div className="container-app">
-            <div className="grid gap-8 overflow-hidden rounded-3xl bg-primary p-8 text-white sm:p-12 lg:grid-cols-2 lg:items-center">
+            <div className="grid gap-8 overflow-hidden rounded-card bg-primary p-8 text-white sm:p-12 lg:grid-cols-2 lg:items-center">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary-light">
                   Featured Event
@@ -49,7 +49,7 @@ export default function EventsListingClient() {
                   View Details &amp; Register
                 </a>
               </div>
-              <div className="rounded-2xl bg-white/10 p-6 text-sm">
+              <div className="rounded-card bg-white/10 p-6 text-sm">
                 <p><span className="text-white/60">Date:</span> {new Date(featured.startDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
                 <p className="mt-2"><span className="text-white/60">Time:</span> {featured.time}</p>
                 <p className="mt-2"><span className="text-white/60">Venue:</span> {featured.venue}</p>

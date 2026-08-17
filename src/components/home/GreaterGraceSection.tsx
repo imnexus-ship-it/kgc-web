@@ -14,7 +14,7 @@ export default function GreaterGraceSection() {
      * `lg:items-stretch` + `self-stretch` then let the image span the section's
      * full height, top to bottom.
      */
-    <section className="relative overflow-hidden bg-primary text-white">
+    <section className="relative overflow-hidden surface-deep text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-secondary/10 blur-3xl"
@@ -31,7 +31,7 @@ export default function GreaterGraceSection() {
           exactly the same vertical line as every other section's content.
         */}
         <div className="py-20 pl-5 pr-5 sm:pl-8 sm:pr-8 lg:py-28 lg:pl-[calc(max(0px,(100vw-80rem)/2)+2rem)] lg:pr-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-light">
+          <p className="eyebrow-rule text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             {eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
@@ -43,13 +43,17 @@ export default function GreaterGraceSection() {
               <CalendarDays className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
               <span className="font-semibold text-white">{monthLabel}</span>
             </span>
+            {/* The convention venue is still unconfirmed (see
+                `greaterGrace` in data/site.ts). Previously this printed the
+                headquarters address beside a map pin, which read as a
+                settled location rather than an assumption. */}
             <span className="flex items-center gap-2">
               <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-              {churchInfo.headquarters.address}
+              Venue to be announced
             </span>
           </div>
 
-          <div className="mt-6 h-1 w-16 rounded-full bg-secondary" />
+          
 
           <div className="mt-6 space-y-4">
             {paragraphs.map((paragraph) => (
@@ -62,20 +66,20 @@ export default function GreaterGraceSection() {
             ))}
           </div>
 
-          <p className="mt-7 max-w-xl rounded-2xl border border-secondary/40 bg-white/5 px-5 py-4 font-display text-base leading-relaxed text-secondary-light shadow-lg backdrop-blur-sm sm:text-lg">
+          <p className="mt-7 max-w-xl rounded-card border-l-2 border-secondary bg-white/5 px-6 py-5 font-display text-base leading-relaxed text-secondary-light shadow-lg backdrop-blur-sm sm:text-lg">
             {highlight}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/events"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-primary-dark shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-secondary-light hover:shadow-glow-secondary active:translate-y-0 active:scale-[0.97] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-control bg-secondary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-dark shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:bg-secondary-light hover:shadow-glow-secondary active:translate-y-0 active:scale-[0.97] motion-reduce:active:scale-100 sm:text-sm"
             >
               See Upcoming Events <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-[background-color,border-color,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-control border border-white/60 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-[background-color,border-color,transform] duration-300 ease-out-soft hover:border-white hover:bg-white hover:text-primary-dark active:translate-y-0 active:scale-[0.97] motion-reduce:active:scale-100 sm:text-sm"
             >
               Ask About Greater Grace
             </Link>

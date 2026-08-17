@@ -12,6 +12,21 @@ import { churchInfo } from "./site";
  * photography. These stay as `null` / empty / clearly labelled
  * placeholders until the church supplies verified details — the UI
  * renders "to be confirmed" copy for these rather than guessing.
+ *
+ * BRANCH PASTORS
+ * --------------
+ * Every branch is led by a resident branch pastor — this is confirmed.
+ * What is NOT yet confirmed is each pastor's NAME, so `pastorSlug` stays
+ * absent for the non-headquarters branches rather than pointing at an
+ * invented person. The UI states the role either way ("Branch Pastor —
+ * name to be confirmed"), so the position is never implied to be vacant.
+ *
+ * To complete a branch: add its pastor to `data/leadership.ts` as a
+ * verified leader with `position: "Branch Pastor"`, then set this
+ * branch's `pastorSlug` to that leader's slug.
+ *
+ * The headquarters is led by the Founder and General Overseer,
+ * Bishop-Elect Dr. Seth Nana Opoku.
  */
 export const branches: Branch[] = [
   {

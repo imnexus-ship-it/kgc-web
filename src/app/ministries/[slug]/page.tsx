@@ -55,7 +55,7 @@ export default async function MinistryDetailPage({
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
+            <div className="relative aspect-video overflow-hidden rounded-card bg-primary">
               <Image
                 src={ministry.image}
                 alt={`${ministry.name} ministry`}
@@ -97,7 +97,7 @@ export default async function MinistryDetailPage({
                 {ministry.upcomingProgrammes.length > 0 ? (
                   <ul className="mt-4 space-y-3">
                     {ministry.upcomingProgrammes.map((p) => (
-                      <li key={p.title} className="rounded-xl border border-grey-light bg-white p-4 text-sm">
+                      <li key={p.title} className="rounded-card border border-grey-light bg-white p-4 text-sm">
                         <span className="font-medium text-primary-dark">{p.title}</span>
                         <span className="ml-2 text-text-muted">{p.date}</span>
                       </li>
@@ -118,7 +118,7 @@ export default async function MinistryDetailPage({
                   <SectionHeading eyebrow="Gallery" title="Ministry in Action" />
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {ministry.gallery.map((img, i) => (
-                      <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-primary">
+                      <div key={i} className="relative aspect-square overflow-hidden rounded-card bg-primary">
                         <Image src={img} alt={`${ministry.name} gallery image ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}
@@ -129,7 +129,7 @@ export default async function MinistryDetailPage({
           </div>
 
           <aside className="space-y-8">
-            <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
+            <div className="rounded-card border border-grey-light bg-background-soft p-6">
               <h3 className="font-display text-lg text-primary-dark">Meeting Info</h3>
               <p className="mt-2 text-sm text-text-muted">{ministry.meetingInfo}</p>
               {leader && (
@@ -140,7 +140,7 @@ export default async function MinistryDetailPage({
               )}
             </div>
 
-            <div className="rounded-2xl border border-grey-light bg-white p-6">
+            <div className="rounded-card border border-grey-light bg-white p-6">
               <h3 className="font-display text-lg text-primary-dark">
                 Join {ministry.name}
               </h3>

@@ -14,8 +14,11 @@ export default function Footer() {
   const headquarters = branches.find((b) => b.isHeadquarters);
 
   return (
+    /* Flat primary-dark rather than `.surface-deep`: the footer is the page's
+       base layer, and giving it the same gradient as the content sections
+       above made the two blur together. */
     <footer className="bg-primary-dark text-white">
-      <div className="h-1.5 bg-secondary" />
+      <div className="h-1 bg-secondary" />
       <div className="container-app grid gap-12 sm:grid-cols-2 lg:grid-cols-5 py-16">
         <div>
           <div className="flex items-center gap-3">
@@ -43,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base text-secondary-light">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Quick Links
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
@@ -58,7 +61,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base text-secondary-light">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Support
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
@@ -73,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base text-secondary-light">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Contact Info
           </h3>
           <div className="mt-4 space-y-3 text-sm text-white/75">
@@ -115,7 +118,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base text-secondary-light">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">
             Follow Us
           </h3>
           <SocialLinks links={churchInfo.social} className="mt-4" />

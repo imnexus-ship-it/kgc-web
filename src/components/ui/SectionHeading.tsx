@@ -25,10 +25,15 @@ export default function SectionHeading({
         className ?? undefined
       )}
     >
+      {/* The eyebrow carries its own leading rule (see `.eyebrow-rule`),
+          which replaces the underline bar that used to sit below the title. */}
       {eyebrow && (
         <p
           className={cn(
-            "mb-3 text-xs font-semibold uppercase tracking-[0.2em]",
+            "eyebrow-rule mb-4 text-[11px] font-semibold uppercase tracking-[0.3em]",
+            // `inline-flex` from .eyebrow-rule ignores the parent's
+            // text-center, so centre the marker explicitly.
+            align === "center" && "justify-center",
             light ? "text-secondary-light" : "text-secondary"
           )}
         >
@@ -37,23 +42,17 @@ export default function SectionHeading({
       )}
       <h2
         className={cn(
-          "font-display text-3xl leading-tight sm:text-4xl",
+          "font-display text-3xl leading-[1.15] sm:text-4xl",
           light ? "text-white" : "text-primary-dark"
         )}
       >
         {title}
       </h2>
-      <div
-        className={cn(
-          "mt-4 h-1 w-16 rounded-full bg-secondary",
-          align === "center" && "mx-auto"
-        )}
-      />
       {description && (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
-            light ? "text-white/80" : "text-text-muted"
+            "mt-5 text-base leading-relaxed sm:text-lg",
+            light ? "text-white/75" : "text-text-muted"
           )}
         >
           {description}

@@ -85,11 +85,11 @@ export default function BranchesDirectoryClient() {
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-2xl border border-grey-light">
+          <div className="mt-6 overflow-hidden rounded-card border border-grey-light">
             <iframe
               title="Map centred on Kingdom Grace Chapel headquarters, Weija"
               src={getMapEmbedUrl(churchInfo.headquarters.address, 10)}
-              className="aspect-[21/9] w-full"
+              className="aspect-[21/9] w-full rounded-card"
               style={{ border: 0 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

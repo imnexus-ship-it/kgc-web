@@ -17,7 +17,7 @@ export default function LeadershipToggle() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="leadership-panel"
-        className="inline-flex items-center gap-2 rounded-full border border-grey-light px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
+        className="inline-flex items-center gap-2 rounded-control border border-grey-light px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
       >
         <Users className="h-4 w-4" aria-hidden />
         Our Leadership
@@ -32,7 +32,7 @@ export default function LeadershipToggle() {
           id="leadership-panel"
           className="mt-8 grid items-center gap-10 sm:grid-cols-2"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl bg-primary shadow-xl">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-card bg-primary shadow-xl">
             <Image
               src={generalOverseer.photo}
               alt={generalOverseer.imageAlt ?? `Portrait of ${generalOverseer.name}`}

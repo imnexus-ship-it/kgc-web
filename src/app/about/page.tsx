@@ -36,15 +36,16 @@ export default function AboutPage() {
               <p>
                 {churchInfo.name} is a Christ-centred church family based at
                 our headquarters in {churchInfo.headquarters.address}, with{" "}
-                {churchInfo.branchCountApprox}+ branches across{" "}
-                {churchInfo.country}. Under the leadership of{" "}
+                {churchInfo.branchCountApprox} branches across{" "}
+                {churchInfo.country}, each led by a resident branch pastor.
+                Under the leadership of{" "}
                 {churchInfo.generalOverseer.name}, we are committed to seeing
                 lives transformed, faith strengthened, and people equipped to
                 fulfil their God-given purpose.
               </p>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-grey-light bg-background-soft p-6 sm:p-8">
+            <div className="mt-10 rounded-card border border-grey-light bg-background-soft p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
                 Our Vision
               </p>
@@ -68,7 +69,7 @@ export default function AboutPage() {
             <LeadershipToggle />
           </div>
 
-          <aside className="rounded-2xl border border-grey-light bg-background-soft p-6">
+          <aside className="rounded-card border border-grey-light bg-background-soft p-6">
             <h3 className="font-display text-lg text-primary-dark">
               Explore
             </h3>
@@ -77,7 +78,7 @@ export default function AboutPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-start justify-between gap-3 rounded-xl p-3 -mx-3 hover:bg-white"
+                    className="group flex items-start justify-between gap-3 rounded-card p-3 -mx-3 hover:bg-white"
                   >
                     <span>
                       <span className="block font-medium text-primary-dark group-hover:text-primary">
@@ -95,7 +96,7 @@ export default function AboutPage() {
           </aside>
         </div>
 
-        <div className="container-app mt-16 flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
+        <div className="container-app mt-16 flex flex-col items-center gap-4 rounded-card bg-primary px-6 py-14 text-center text-white sm:px-16">
           <h2 className="font-display text-2xl sm:text-3xl">
             We&apos;d love to have you visit
           </h2>

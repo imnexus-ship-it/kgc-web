@@ -25,7 +25,7 @@ export default function WatchLivePage() {
 
       <Reveal as="section" className="py-16">
         <div className="container-app">
-          <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-primary-dark text-white">
+          <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-card bg-primary-dark text-white">
             <p className="flex items-center justify-center gap-2 px-6 text-center text-white/70">
               <Radio className="h-5 w-5 shrink-0" aria-hidden />
               Livestream embed placeholder — connect a live video integration here. In the meantime, revisit previous broadcasts on YouTube and Facebook below.
@@ -63,7 +63,7 @@ export default function WatchLivePage() {
       </Reveal>
 
       <Reveal as="section" className="pb-24">
-        <div className="container-app flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-14 text-center text-white sm:px-16">
+        <div className="container-app flex flex-col items-center gap-4 rounded-card bg-primary px-6 py-14 text-center text-white sm:px-16">
           <h2 className="font-display text-2xl sm:text-3xl">
             Need Prayer While You Watch?
           </h2>

@@ -22,7 +22,7 @@ export default function PrayerRequestPage() {
 
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app max-w-2xl">
-          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-grey-light bg-background-soft p-5">
+          <div className="mb-8 flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-5">
             <HandHeart className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
             <p className="text-sm text-text-muted">
               You may mark your request as confidential — it will only be

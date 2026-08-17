@@ -17,7 +17,7 @@ export default function LoadingSkeleton({
           aria-hidden
           className={cn(
             // `relative overflow-hidden` contains the sweeping highlight below.
-            "relative overflow-hidden rounded-2xl bg-grey-light/70",
+            "relative overflow-hidden rounded-card bg-grey-light/70",
             className ?? "h-48 w-full"
           )}
         >

@@ -44,7 +44,7 @@ export default function EventRegistrationForm({ eventTitle }: { eventTitle: stri
 
   if (status === "success") {
     return (
-      <div role="status" className="animate-scale-in flex items-start gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-6">
+      <div role="status" className="animate-scale-in flex items-start gap-3 rounded-card border border-primary/20 bg-primary/5 p-6">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
         <p className="text-sm text-primary-dark">{message}</p>
       </div>
@@ -86,7 +86,7 @@ export default function EventRegistrationForm({ eventTitle }: { eventTitle: stri
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-control bg-primary px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-60"
       >
         {isSubmitting ? (
           <>

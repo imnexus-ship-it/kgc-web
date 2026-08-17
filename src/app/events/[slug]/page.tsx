@@ -53,7 +53,7 @@ export default async function EventDetailPage({
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
+            <div className="relative aspect-video overflow-hidden rounded-card bg-primary">
               <Image src={event.image} alt={`${event.title} event image`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
 
@@ -65,7 +65,7 @@ export default async function EventDetailPage({
             </div>
 
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-xl border border-grey-light bg-background-soft p-4">
+              <div className="flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-4">
                 <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <div>
                   <dt className="text-xs text-text-muted">Date</dt>
@@ -75,14 +75,14 @@ export default async function EventDetailPage({
                   </dd>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-grey-light bg-background-soft p-4">
+              <div className="flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-4">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <div>
                   <dt className="text-xs text-text-muted">Time</dt>
                   <dd className="text-sm font-medium text-text-dark">{event.time}</dd>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-grey-light bg-background-soft p-4">
+              <div className="flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-4">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <div>
                   <dt className="text-xs text-text-muted">Venue</dt>
@@ -90,7 +90,7 @@ export default async function EventDetailPage({
                 </div>
               </div>
               {event.contactPerson && (
-                <div className="flex items-start gap-3 rounded-xl border border-grey-light bg-background-soft p-4">
+                <div className="flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-4">
                   <User className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <div>
                     <dt className="text-xs text-text-muted">Contact</dt>
@@ -101,7 +101,7 @@ export default async function EventDetailPage({
             </dl>
           </div>
 
-          <aside className="rounded-2xl border border-grey-light bg-white p-6">
+          <aside className="rounded-card border border-grey-light bg-white p-6">
             <h3 className="font-display text-lg text-primary-dark">Register</h3>
             <p className="mt-2 text-sm text-text-muted">
               Reserve your spot for {event.title}.

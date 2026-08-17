@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Phone, Mail, Navigation, ShieldCheck } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
@@ -63,7 +64,7 @@ export default async function BranchDetailPage({
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-primary">
+            <div className="relative aspect-video overflow-hidden rounded-card bg-primary">
               <Image src={branch.image} alt={`${branch.displayName} building`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
             <p className="mt-2 text-xs text-text-muted">
@@ -72,7 +73,7 @@ export default async function BranchDetailPage({
 
             <div className="mt-10 space-y-10">
               {branch.isHeadquarters && (
-                <div className="flex items-center gap-3 rounded-2xl border border-secondary/30 bg-secondary/10 px-5 py-4">
+                <div className="flex items-center gap-3 rounded-card border border-secondary/30 bg-secondary/10 px-5 py-4">
                   <ShieldCheck className="h-5 w-5 shrink-0 text-secondary" aria-hidden />
                   <p className="text-sm font-semibold text-primary-dark">
                     Headquarters of Kingdom Grace Chapel
@@ -91,27 +92,43 @@ export default async function BranchDetailPage({
               <div>
                 <SectionHeading eyebrow="Location" title="Branch Information" />
                 <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-xl border border-grey-light bg-background-soft p-4">
+                  <div className="rounded-card border border-grey-light bg-background-soft p-4">
                     <dt className="text-xs text-text-muted">Area</dt>
                     <dd className="text-sm font-medium text-text-dark">{branch.area}</dd>
                   </div>
-                  <div className="rounded-xl border border-grey-light bg-background-soft p-4">
+                  <div className="rounded-card border border-grey-light bg-background-soft p-4">
                     <dt className="text-xs text-text-muted">City</dt>
                     <dd className="text-sm font-medium text-text-dark">{branch.city}</dd>
                   </div>
-                  <div className="rounded-xl border border-grey-light bg-background-soft p-4">
+                  <div className="rounded-card border border-grey-light bg-background-soft p-4">
                     <dt className="text-xs text-text-muted">Region</dt>
                     <dd className="text-sm font-medium text-text-dark">{branch.region}</dd>
                   </div>
                 </dl>
               </div>
 
-              {pastor && (
-                <div>
-                  <SectionHeading eyebrow="Leadership" title="Pastor" />
+              {/* Every branch is led by a branch pastor, so this section
+                  always renders. Where the pastor's name has not yet been
+                  supplied, the role is still stated and the name is marked
+                  as pending rather than the section disappearing. */}
+              <div>
+                <SectionHeading
+                  eyebrow="Leadership"
+                  title={branch.isHeadquarters ? "Founder and General Overseer" : "Branch Pastor"}
+                />
+                {pastor ? (
                   <p className="mt-4 text-base text-text-muted">{pastor.name}</p>
-                </div>
-              )}
+                ) : (
+                  <p className="mt-4 text-base text-text-muted">
+                    This branch is led by a resident branch pastor. Their name
+                    is being confirmed with the church office — please{" "}
+                    <Link href="/contact" className="font-medium text-primary underline underline-offset-4">
+                      contact us
+                    </Link>{" "}
+                    in the meantime.
+                  </p>
+                )}
+              </div>
 
               <div>
                 <SectionHeading eyebrow="When to Join Us" title="Service Times" />
@@ -155,7 +172,7 @@ export default async function BranchDetailPage({
                   <SectionHeading eyebrow="Gallery" title="Branch Photos" />
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {branch.gallery.map((img, i) => (
-                      <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-primary">
+                      <div key={i} className="relative aspect-square overflow-hidden rounded-card bg-primary">
                         <Image src={img} alt={`${branch.displayName} photo ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}
@@ -166,7 +183,7 @@ export default async function BranchDetailPage({
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
+            <div className="rounded-card border border-grey-light bg-background-soft p-6">
               <h3 className="font-display text-lg text-primary-dark">Contact</h3>
               <div className="mt-4 space-y-3 text-sm text-text-muted">
                 <p className="flex items-start gap-2">
@@ -188,7 +205,7 @@ export default async function BranchDetailPage({
                   href={branch.googleMaps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+                  className="mt-5 inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
                 >
                   <Navigation className="h-4 w-4" aria-hidden /> Get Directions
                 </a>
@@ -197,18 +214,18 @@ export default async function BranchDetailPage({
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="mt-5 inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-grey-light px-5 py-2.5 text-sm font-semibold text-text-muted"
+                  className="mt-5 inline-flex cursor-not-allowed items-center gap-2 rounded-control bg-grey-light px-5 py-2.5 text-sm font-semibold text-text-muted"
                 >
                   <Navigation className="h-4 w-4" aria-hidden /> Map Coming Soon
                 </button>
               )}
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-grey-light">
+            <div className="overflow-hidden rounded-card border border-grey-light">
               <iframe
                 title={`Map of ${branch.displayName}`}
                 src={getMapEmbedUrl(getBranchMapQuery(branch), branch.address ? 15 : 13)}
-                className="aspect-square w-full"
+                className="aspect-square w-full rounded-card"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

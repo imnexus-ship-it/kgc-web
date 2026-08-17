@@ -88,7 +88,7 @@ export default function GivePage() {
             </h3>
             <div className="mt-4 grid gap-6 sm:grid-cols-3">
               {methods.map(({ icon: Icon, title, description }) => (
-                <div key={title} className="rounded-2xl border border-grey-light bg-white p-6">
+                <div key={title} className="rounded-card border border-grey-light bg-white p-6">
                   <Icon className="h-6 w-6 text-primary" aria-hidden />
                   <h4 className="mt-3 font-display text-base text-primary-dark">{title}</h4>
                   <p className="mt-2 text-xs leading-relaxed text-text-muted">{description}</p>
@@ -98,7 +98,7 @@ export default function GivePage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-grey-light bg-background-soft p-6">
+            <div className="rounded-card border border-grey-light bg-background-soft p-6">
               <ShieldCheck className="h-6 w-6 text-primary" aria-hidden />
               <h3 className="mt-3 font-display text-lg text-primary-dark">
                 Giving Security
@@ -113,7 +113,7 @@ export default function GivePage() {
                 finance office and we will gladly answer it.
               </p>
             </div>
-            <div className="rounded-2xl border border-grey-light bg-white p-6">
+            <div className="rounded-card border border-grey-light bg-white p-6">
               <Mail className="h-6 w-6 text-primary" aria-hidden />
               <h3 className="mt-3 font-display text-lg text-primary-dark">
                 Contact the Finance Office

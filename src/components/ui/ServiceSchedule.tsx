@@ -69,7 +69,7 @@ export default function ServiceSchedule({
             className={
               (compact
                 ? "flex flex-col gap-1 border-b border-grey-light pb-3 last:border-b-0"
-                : "rounded-lg border border-grey-light bg-background-soft p-4 sm:p-5") +
+                : "rounded-control border border-grey-light bg-background-soft p-4 sm:p-5") +
               (isToday ? " ring-1 ring-primary/40" : "")
             }
           >

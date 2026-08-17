@@ -9,9 +9,9 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
   const month = date.toLocaleDateString("en-GB", { month: "short" });
 
   return (
-    <article className="hover-lift group overflow-hidden rounded-2xl border border-grey-light bg-white shadow-sm hover:border-secondary/40">
+    <article className="hover-lift group overflow-hidden rounded-card border border-grey-light bg-white shadow-sm hover:border-secondary/70">
       <Link href={`/events/${event.slug}`} className="block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-primary">
+        <div className="card-media relative aspect-[4/3] bg-primary">
           <Image
             src={event.image}
             alt={`${event.title} event image`}
@@ -19,7 +19,7 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
             sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute left-3 top-3 flex w-14 flex-col items-center rounded-lg bg-white py-1.5 shadow">
+          <div className="absolute left-3 top-3 flex w-14 flex-col items-center rounded-control bg-white py-2 shadow-md">
             <span className="font-display text-xl leading-none text-primary-dark">
               {day}
             </span>
@@ -29,7 +29,7 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
           </div>
         </div>
       </Link>
-      <div className="p-5">
+      <div className="p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
           {event.category}
         </p>

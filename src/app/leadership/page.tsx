@@ -47,7 +47,7 @@ export default function LeadershipPage() {
       <Reveal as="section" className="py-20 sm:py-24">
         <div className="container-app grid gap-12 lg:grid-cols-5 lg:items-start">
           <div className="lg:col-span-2">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl bg-primary shadow-xl">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-card bg-primary shadow-xl">
               <Image
                 src={generalOverseer.photo}
                 alt={generalOverseer.imageAlt ?? `Portrait of ${generalOverseer.name}`}
@@ -78,7 +78,7 @@ export default function LeadershipPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={facebook.label}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+                className="mt-6 inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
               >
                 <FacebookIcon className="h-4 w-4" aria-hidden /> Follow on Facebook
               </a>
@@ -89,7 +89,7 @@ export default function LeadershipPage() {
               {facts.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-3 rounded-xl border border-grey-light bg-background-soft px-4 py-3"
+                  className="flex items-center gap-3 rounded-card border border-grey-light bg-background-soft px-4 py-3"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-4 w-4" aria-hidden />
@@ -131,7 +131,7 @@ export default function LeadershipPage() {
         {/* Favourite scripture + family */}
         <div className="container-app mt-14 grid gap-6 max-w-3xl sm:grid-cols-2">
           {generalOverseer.favouriteScripture && (
-            <div className="rounded-2xl border border-grey-light bg-white p-6">
+            <div className="rounded-card border border-grey-light bg-white p-6">
               <BookMarked className="h-6 w-6 text-primary" aria-hidden />
               <h3 className="mt-3 font-display text-lg text-primary-dark">
                 Favourite Scripture
@@ -143,7 +143,7 @@ export default function LeadershipPage() {
             </div>
           )}
           {(generalOverseer.spouse || generalOverseer.numberOfChildren) && (
-            <div className="rounded-2xl border border-grey-light bg-white p-6">
+            <div className="rounded-card border border-grey-light bg-white p-6">
               <HeartHandshake className="h-6 w-6 text-primary" aria-hidden />
               <h3 className="mt-3 font-display text-lg text-primary-dark">
                 Family
@@ -162,7 +162,7 @@ export default function LeadershipPage() {
 
         {/* Slogan */}
         <div className="container-app mt-14 max-w-3xl">
-          <div className="mb-6 h-1 w-16 rounded-full bg-secondary" />
+          <div className="mb-6 h-0.5 w-16 bg-secondary" />
           <p className="font-display text-xl italic text-primary-dark">
             &ldquo;{churchInfo.slogan}&rdquo;
           </p>

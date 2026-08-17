@@ -29,7 +29,7 @@ export default function TestimoniesPage() {
           {testimonies.length > 0 ? (
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {testimonies.map((t) => (
-                <blockquote key={t.id} className="flex flex-col rounded-2xl border border-grey-light bg-white p-6">
+                <blockquote key={t.id} className="flex flex-col rounded-card border border-grey-light bg-white p-6">
                   <Quote className="h-6 w-6 text-secondary" aria-hidden />
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-text-muted">
                     {t.excerpt}

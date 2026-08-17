@@ -32,7 +32,7 @@ export default function BranchSelector({ initialBranch }: BranchSelectorProps) {
             const branch = branches.find((b) => b.slug === e.target.value);
             if (branch) setSelectedBranch(branch);
           }}
-          className="mt-2 w-full rounded-lg border border-grey-light bg-white px-4 py-2.5 text-sm text-text-dark focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="mt-2 w-full rounded-control border border-grey-light bg-white px-4 py-2.5 text-sm text-text-dark focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           {branches.map((branch) => (
             <option key={branch.slug} value={branch.slug}>
@@ -53,7 +53,7 @@ export default function BranchSelector({ initialBranch }: BranchSelectorProps) {
           showCurrentDayHighlight={true}
         />
       ) : (
-        <div className="rounded-lg border border-grey-light bg-background-soft p-6 text-center">
+        <div className="rounded-control border border-grey-light bg-background-soft p-6 text-center">
           <p className="text-sm text-text-muted">
             Service times for {selectedBranch.displayName} are being confirmed. Please check back soon.
           </p>
@@ -70,7 +70,7 @@ export default function BranchSelector({ initialBranch }: BranchSelectorProps) {
             href={selectedBranch.googleMaps}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-grey-light px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
+            className="inline-flex items-center gap-1.5 rounded-control border border-grey-light px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
           >
             <Navigation className="h-4 w-4" aria-hidden /> Get Directions
           </a>
@@ -79,7 +79,7 @@ export default function BranchSelector({ initialBranch }: BranchSelectorProps) {
 
       {/* Location Info */}
       {(selectedBranch.area || selectedBranch.city) && (
-        <div className="rounded-lg border border-grey-light bg-white p-4 text-sm text-text-muted">
+        <div className="rounded-control border border-grey-light bg-white p-4 text-sm text-text-muted">
           <p>
             <span className="font-semibold text-primary-dark">{selectedBranch.area}</span>
             {selectedBranch.city && <>, {selectedBranch.city}</>}

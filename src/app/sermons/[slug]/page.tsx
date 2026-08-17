@@ -57,7 +57,7 @@ export default async function SermonDetailPage({
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-primary">
+            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-card bg-primary">
               <Image src={sermon.thumbnail} alt={`${sermon.title} thumbnail`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover opacity-70" />
               {sermon.videoUrl ? (
                 <a
@@ -81,7 +81,7 @@ export default async function SermonDetailPage({
                 : "Video embed placeholder — connect a YouTube/Vimeo player here."}
             </p>
 
-            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-grey-light bg-background-soft p-5">
+            <div className="mt-6 flex items-center gap-3 rounded-card border border-grey-light bg-background-soft p-5">
               <Headphones className="h-5 w-5 shrink-0 text-primary" aria-hidden />
               <div className="flex-1">
                 <p className="text-sm font-medium text-primary-dark">Audio Player</p>
@@ -106,20 +106,20 @@ export default async function SermonDetailPage({
 
             <div className="mt-8 flex flex-wrap gap-4">
               {sermon.downloadLinkPlaceholder !== undefined || true ? (
-                <a href="#" className="inline-flex items-center gap-2 rounded-full border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
+                <a href="#" className="inline-flex items-center gap-2 rounded-control border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
                   <Download className="h-4 w-4" aria-hidden /> Download Notes
                 </a>
               ) : null}
-              <a href="#" className="inline-flex items-center gap-2 rounded-full border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
+              <a href="#" className="inline-flex items-center gap-2 rounded-control border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
                 <FileText className="h-4 w-4" aria-hidden /> View Notes
               </a>
-              <button type="button" className="inline-flex items-center gap-2 rounded-full border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
+              <button type="button" className="inline-flex items-center gap-2 rounded-control border border-grey-light px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/5">
                 <Share2 className="h-4 w-4" aria-hidden /> Share
               </button>
             </div>
           </div>
 
-          <aside className="rounded-2xl border border-grey-light bg-white p-6">
+          <aside className="rounded-card border border-grey-light bg-white p-6">
             <h3 className="font-display text-lg text-primary-dark">Sermon Details</h3>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between gap-3">

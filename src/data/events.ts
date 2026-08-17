@@ -51,9 +51,12 @@ export const events: ChurchEvent[] = [
     startDate: "2026-10-14",
     endDate: "2026-10-18",
     time: "[Placeholder — confirm daily times]",
-    venue: churchInfo.headquarters.name,
+    // Was the headquarters name, which contradicted the note above stating
+    // the venue is unconfirmed. Marked as a placeholder like `time`, so the
+    // UI never presents an assumed location as settled.
+    venue: "[Placeholder — confirm venue]",
     description:
-      "[Placeholder description — dates and times are NOT yet confirmed.] Greater Grace is our annual convention, held each October. Believers travel in from our branches across Ghana to worship together, sit under the Word, and seek God for the season ahead.",
+      "[Placeholder description — dates, times and venue are NOT yet confirmed.] Greater Grace is our annual convention, held each October. Believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead.",
     speaker: churchInfo.generalOverseer.name,
     category: "Conference",
   },

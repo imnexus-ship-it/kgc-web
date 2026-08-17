@@ -48,7 +48,7 @@ export default function VisionPage() {
 
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app">
-          <div className="mx-auto max-w-3xl rounded-2xl border border-grey-light bg-white p-8 text-center sm:p-10">
+          <div className="mx-auto max-w-3xl rounded-card border border-grey-light bg-white p-8 text-center sm:p-10">
             <Compass className="mx-auto h-8 w-8 text-primary" aria-hidden />
             <h2 className="mt-4 font-display text-2xl text-primary-dark">
               Our Vision
@@ -72,7 +72,7 @@ export default function VisionPage() {
               return (
                 <div
                   key={point.title}
-                  className="rounded-2xl border border-grey-light bg-background-soft p-6"
+                  className="rounded-card border border-grey-light bg-background-soft p-6"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" aria-hidden />
@@ -104,7 +104,7 @@ export default function VisionPage() {
               {values.map((value, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 rounded-2xl border border-grey-light bg-background-soft p-6"
+                  className="flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-6"
                 >
                   <Gem className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
                   <p className="text-sm font-medium text-text-dark">{value}</p>
@@ -112,7 +112,7 @@ export default function VisionPage() {
               ))}
             </div>
           ) : (
-            <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-dashed border-grey-light bg-background-soft p-8 text-center">
+            <div className="mx-auto mt-10 max-w-xl rounded-card border border-dashed border-grey-light bg-background-soft p-8 text-center">
               <p className="text-sm text-text-muted">
                 [Placeholder — our core values are being finalised and will
                 appear here once verified by church leadership.]
